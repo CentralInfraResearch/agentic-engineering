@@ -1,0 +1,13 @@
+{
+  "id": "CIR-05",
+  "title": "Evidence-Gated Agentic Engineering",
+  "schema_version": "0.1.0",
+  "stage": "proposal",
+  "source_organization": "CentralInfraCore",
+  "prior_art_search_seeds": [
+    "MetaGPT",
+    "Agentic Context Engineering",
+    "long-running agent harnesses"
+  ],
+  "methodology": "Longitudinal case study and controlled comparisons with matched model, tasks and budgets."
+}

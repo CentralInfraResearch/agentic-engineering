@@ -1,0 +1,8 @@
+{
+  "id": "CIR-05-C001",
+  "statement": "Does agent-independent externalization of knowledge and acceptance criteria improve long-horizon engineering consistency?",
+  "status": "proposed",
+  "evidence_refs": [],
+  "review_refs": [],
+  "falsification_criteria": "Longitudinal case study and controlled comparisons with matched model, tasks and budgets."
+}
