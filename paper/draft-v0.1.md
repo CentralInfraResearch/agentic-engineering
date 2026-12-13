@@ -1,6 +1,6 @@
 # CIR-05 — Evidence-Gated Agentic Engineering
 
-**Working manuscript v0.5 · 2026-12-13**
+**Working manuscript v0.6 · 2026-12-13**
 
 **Claim:** CIR-05-C001, proposed. **Study type:** three engineering observations, not a controlled comparison. **Not peer reviewed.**
 
@@ -102,5 +102,21 @@ A future comparison would need a prospectively defined eligible-task intake rule
 ## v0.5 revision note
 
 Added the pinned CASE-002 observation record; corrected the ESEM 2026 comparison with its sample, design, and findings; included METR's later methods update; and distinguished the CIC cases from the cited studies by unit, treatment, and outcome. The earlier v0.2 literature note is now a short historical pointer to this consolidated comparison. No causal claim or research-status promotion is introduced.
+
+## Cross-stream research work observed during the current cycle
+
+A later conversation-directed work package advanced five existing research streams in parallel. This package was not separately preregistered as a new CIR-05 case, and its outcomes are not treated as a controlled comparison. The records preserve both successful characterizations and blocked or failed attempts.
+
+The CIR-02 source audit produced five additional source-backed contrast candidates and an adjudication against seven earlier candidates. It was single-coder and non-blind; the candidate list is not a frozen denominator and no CIC mapping or measurement followed. The CIR-03 source review found that Forms materializes origin metadata but the pinned L2 bridge forwards values only; the Engine adapter reconstructs inputs as Authored. The requested value-only/origin-aware comparison therefore remains blocked by the upstream path and the absence of a source-defined origin-sensitive oracle. No substitute semantics were introduced.
+
+CIR-04 added runnable, pinned-source characterization controls for three serialization/root-equality hypotheses. They establish the tested function-level equalities, not accepted-object reachability, consumer-level meaning, or a security consequence. CIR-05 added a source-indexed event record that distinguishes platform records from participant statements and keeps the token-provider state UNKNOWN.
+
+CIR-01's synthetic positive-reuse test did not yet provide an accepted result during this manuscript update. Its first changed-dependency run unexpectedly passed; a subsequent attempt using `__file__` was rejected by the conservative static collector as an unbound file input. A later source-path assertion passed, but the changed-dependency test still passed, leaving stale bytecode as a hypothesis under investigation. These unsuccessful attempts remain in the CI history. The real OS tracer continues to report incomplete coverage and is ineligible for prediction; Click measurement remains on hold.
+
+These observations illustrate the kinds of implementation, source-model, and evidence-boundary issues recorded in this work, but do not establish that the collaboration process caused their discovery or correction. The five streams have different tasks and evidence; their counts must not be compared as agent performance.
+
+## v0.6 revision note
+
+Adds a cross-stream, explicitly non-preregistered observation based on the ongoing CIR-RESEARCH work package. It reports source-grounded outcomes and limitations, including the CIR-01 failing attempts and the CIR-03 upstream blocker. No claim status changes or causal conclusion is introduced.
 
 **References:** [CASE-001 source record](https://github.com/CentralInfraResearch/agentic-engineering/tree/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations); [CASE-002 prospective observation at its reviewed commit](https://github.com/CentralInfraResearch/agentic-engineering/blob/2f5bb057688ddf72a8d705820980c03d086c0119/experiments/observations/CIR-05-CASE-002.md); [CASE-003 merged documentation](https://github.com/CentralInfraResearch/agentic-engineering/blob/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations/CIR-05-CASE-003.md); [METR randomized trial](https://arxiv.org/abs/2507.09089); [METR February 2026 methods update](https://metr.org/blog/2026-02-24-uplift-update/); [CodeAgent, EMNLP 2024](https://aclanthology.org/2024.emnlp-main.632/); [ESEM 2026 developer behavior study](https://drops.dagstuhl.net/entities/document/10.4230/LIPIcs.ESEM.2026.67).
