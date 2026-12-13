@@ -1,6 +1,6 @@
 # CIR-05 — Evidence-Gated Agentic Engineering
 
-**Working manuscript v0.6 · 2026-12-13**
+**Working manuscript v0.7 · 2026-12-13**
 
 **Claim:** CIR-05-C001, proposed. **Study type:** three engineering observations, not a controlled comparison. **Not peer reviewed.**
 
@@ -111,9 +111,13 @@ The CIR-02 source audit produced five additional source-backed contrast candidat
 
 CIR-04 added runnable, pinned-source characterization controls for three serialization/root-equality hypotheses. They establish the tested function-level equalities, not accepted-object reachability, consumer-level meaning, or a security consequence. CIR-05 added a source-indexed event record that distinguishes platform records from participant statements and keeps the token-provider state UNKNOWN.
 
-CIR-01's synthetic positive-reuse test did not yet provide an accepted result during this manuscript update. Its first changed-dependency run unexpectedly passed; a subsequent attempt using `__file__` was rejected by the conservative static collector as an unbound file input. A later source-path assertion passed, but the changed-dependency test still passed, leaving stale bytecode as a hypothesis under investigation. These unsuccessful attempts remain in the CI history. The real OS tracer continues to report incomplete coverage and is ineligible for prediction; Click measurement remains on hold.
+CIR-01's bounded synthetic positive/negative control subsequently passed in CI: a byte-verified static closure with a test-supplied closed-world receipt yielded `REUSE` for an unchanged child, then `RERUN` after an imported source change, followed by the expected failing child run. The test disables bytecode caching; this resolved the earlier unexpectedly passing changed-dependency control, while the initial failure, syntax error, `__file__` collector rejection, and intervening passing-child attempts remain in CI history. The result is synthetic and does not establish complete or authenticated runtime dependency evidence. The real OS tracer continues to report incomplete coverage and is ineligible for prediction; Click measurement remains on hold.
 
 These observations illustrate the kinds of implementation, source-model, and evidence-boundary issues recorded in this work, but do not establish that the collaboration process caused their discovery or correction. The five streams have different tasks and evidence; their counts must not be compared as agent performance.
+
+## v0.7 revision note
+
+Updated the cross-stream record after the CIR-01 synthetic predictive-control CI passed. Preserved the failed attempts and bounded the result to the test-supplied closed-world fixture; no claim promotion or causal conclusion is introduced.
 
 ## v0.6 revision note
 
