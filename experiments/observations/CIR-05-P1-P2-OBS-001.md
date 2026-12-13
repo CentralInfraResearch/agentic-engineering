@@ -45,4 +45,4 @@ The P2 evidence records selected artifact IDs: CIR-01 `16689097012`, CIR-02 `166
 - If accepted as an observation, record reviewer, acceptance time, exact digest and repository commit.
 - Keep engineering CI success separate from causal or scientific conclusions.
 
-No files, GitHub records or claim status changed for this draft. No causal claim is made.
+This ledger does not alter the underlying event records or claim status. No causal claim is made.
