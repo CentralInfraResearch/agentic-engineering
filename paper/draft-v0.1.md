@@ -1,6 +1,6 @@
 # CIR-05 — Evidence-Gated Agentic Engineering
 
-**Working manuscript v0.1 · 2026-12-13**  
+**Working manuscript v0.4 · 2026-12-13**  
 **Claim:** CIR-05-C001, proposed. **Study type:** three engineering observations, not a controlled comparison. **Not peer reviewed.**
 
 ## Abstract
@@ -70,3 +70,32 @@ The sequence is procedural, not automatically causal. In these cases, the review
 The three cases show that the workflow can preserve attribution boundaries and correction history across source changes, CI runs, and owner decisions. They also show that later review can find errors in earlier summaries, including a test-count claim that was challenged and then checked against the original job logs. This supports a descriptive statement about traceability in these cases. It does not show that the process caused fewer defects, that cross-agent review is superior to single-agent review, or that the pattern generalizes to other teams or tasks.
 
 The cases were not randomized, task-equivalent, blinded, or controlled. Participants knew the research context, tasks differed in size and technical content, and some measures were reconstructed after the event. The number of findings is not a quality ranking: discovery depends on the review scope, available evidence, and the kinds of faults deliberately examined. Future comparative work would need prospectively defined outcomes and consistent denominators; the present manuscript reports observations only. CIR-05-C001 remains proposed.
+
+
+## v0.4 — Case-level evidence and comparative literature
+
+### Evidence ledger across the three cases
+
+| Case | Verified engineering unit | Reported correction sequence | Interpretation boundary |
+| --- | --- | --- | --- |
+| CASE-001 | One research-core integrity-gate PR and its CI history | Six test-adequacy findings; targeted mutation result improved from 12/18 to 18/18 while the validator remained unchanged | Targeted mutations were not held out; this is not an independent replication |
+| CASE-002 | One dependency-pinning task implemented through five repository PRs | Two missing controls were added for upstream worktree comparison and Git replacement objects; five repo CI histories were reviewed | Five PRs are deployment instances of one shared change, not five independent cases |
+| CASE-003 | One governance task, pilot, rollout, and documentation PR | Architecture, normalization, evidence, transport, pacing, and reporting corrections appeared across the cycle | The rollout reached seven protected repositories, but the record includes a CI-pacing deviation and does not establish a controlled treatment effect |
+
+The repository records give concrete examples of correction rather than one aggregate “AI quality” score. In CASE-002, an isolated negative control was needed because the original combined test could let a changed local file mask the missing upstream-worktree check. In CASE-003, a sandbox transport error was diagnosed separately from the remote ruleset state; the collector was not changed when its behavior was correct for the failed observation channel. Later, rollout timestamps showed that several subsequent activations preceded completion of prior CI jobs. This was documented as an execution-procedure deviation, while its cause remained unknown.
+
+The cases also expose a measurement distinction: repository commits, workflow logs, and test outputs can verify selected technical events; they cannot alone prove who originated a conceptual finding or whether a human made a decision. Those attributions use the versioned conversation and owner-decision record, with uncertainty retained where attribution is not independently established.
+
+### Relation to existing AI-software-engineering studies
+
+The METR randomized trial measured task-completion time for 16 experienced open-source developers completing 246 tasks with early-2025 coding tools; it reported a 19% increase in completion time in that setting ([Becker et al., 2025](https://arxiv.org/abs/2507.09089)). Its unit is a developer-task under randomized tool availability. CIR-05's unit is a multi-stage engineering case with externalized acceptance criteria, reviewer corrections, CI artifacts, and an owner gate. The METR result cautions against inferring productivity from perceived speed, but it is not a direct comparator for these cases.
+
+CodeAgent studies multi-agent automated code review as a model/system task ([ACL Anthology, EMNLP 2024](https://aclanthology.org/2024.emnlp-main.632/)). Recent review studies also examine human-agent review conversations and large-scale repository transitions to agentic review. These works motivate separating review findings, adopted corrections, reviewer agreement, and downstream defect outcomes. They do not make a case-history count a measure of cross-review effectiveness. The present cases lack randomized reviewer assignment, blinded findings, matched tasks, and a held-out defect set.
+
+### What can be claimed now
+
+The strongest supported statement is descriptive: in these three cases, versioned task and acceptance artifacts, repository changes, CI runs, external review, correction records, and distinct owner decisions formed an inspectable event sequence. The records include failures and later corrections to the manuscript's own counts and attribution. They do not show that the workflow caused fewer defects, that cross-agent review is better than same-agent or human-only review, or that one model outperforms another.
+
+A future comparison would need a prospectively defined eligible-task intake rule, comparable task and tool budgets, frozen outcome measures, retained unsuccessful tasks, cost/time capture, and consistent denominators. The three existing cases remain observations; CIR-05-C001 remains proposed and no research status changes.
+
+**References:** [CASE-001 source record](https://github.com/CentralInfraResearch/agentic-engineering/tree/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations); [CASE-003 merged documentation](https://github.com/CentralInfraResearch/agentic-engineering/blob/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations/CIR-05-CASE-003.md); [METR randomized trial](https://arxiv.org/abs/2507.09089); [CodeAgent, EMNLP 2024](https://aclanthology.org/2024.emnlp-main.632/); [ESEM 2026 developer behavior study](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67).
