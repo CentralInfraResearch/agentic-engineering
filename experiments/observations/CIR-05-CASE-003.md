@@ -91,16 +91,17 @@ After the explicit owner GO, the six repositories were activated serially. Befor
 
 The six rollout PRs were documentation-only drafts and remain unmerged:
 
-| Repository | Draft PR and check | Logged test executions |
-| --- | --- | ---: |
-| semantic-primitives | [#2](https://github.com/CentralInfraResearch/semantic-primitives/pull/2) · [CI](https://github.com/CentralInfraResearch/semantic-primitives/actions/runs/49105185914) | 24 regression + 18 mutation-harness tests |
-| semantic-state | [#2](https://github.com/CentralInfraResearch/semantic-state/pull/2) · [CI](https://github.com/CentralInfraResearch/semantic-state/actions/runs/49105437286) | 24 + 18 |
-| verifiable-state-transitions | [#2](https://github.com/CentralInfraResearch/verifiable-state-transitions/pull/2) · [CI](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49105475941) | 24 + 18 |
-| agentic-engineering | [#4](https://github.com/CentralInfraResearch/agentic-engineering/pull/4) · [CI](https://github.com/CentralInfraResearch/agentic-engineering/actions/runs/49105520513) | 24 + 18 |
-| research-core | [#5](https://github.com/CentralInfraResearch/research-core/pull/5) · [CI](https://github.com/CentralInfraResearch/research-core/actions/runs/49105556249) | 24 regression |
-| .github | [#3](https://github.com/CentralInfraResearch/.github/pull/3) · [CI](https://github.com/CentralInfraResearch/.github/actions/runs/49105586391) | 56 regression |
+| Repository | Draft PR and check | Regression tests in CI | Targeted mutations |
+| --- | --- | ---: | ---: |
+| semantic-primitives | [#2](https://github.com/CentralInfraResearch/semantic-primitives/pull/2) · [CI](https://github.com/CentralInfraResearch/semantic-primitives/actions/runs/49105185914) | 24 Core + 18 dependency | 18/18 |
+| semantic-state | [#2](https://github.com/CentralInfraResearch/semantic-state/pull/2) · [CI](https://github.com/CentralInfraResearch/semantic-state/actions/runs/49105437286) | 24 Core + 18 dependency | 18/18 |
+| verifiable-state-transitions | [#2](https://github.com/CentralInfraResearch/verifiable-state-transitions/pull/2) · [CI](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49105475941) | 24 Core + 18 dependency | 18/18 |
+| agentic-engineering | [#4](https://github.com/CentralInfraResearch/agentic-engineering/pull/4) · [CI](https://github.com/CentralInfraResearch/agentic-engineering/actions/runs/49105520513) | 24 Core + 18 dependency | 18/18 |
+| research-core | [#5](https://github.com/CentralInfraResearch/research-core/pull/5) · [CI](https://github.com/CentralInfraResearch/research-core/actions/runs/49105556249) | 24 Core + 18 dependency | 18/18 |
+| .github | [#3](https://github.com/CentralInfraResearch/.github/pull/3) · [CI](https://github.com/CentralInfraResearch/.github/actions/runs/49105586391) | 56 governance | — |
+| **Total** | **6/6 CI PASS** | **266/266** | **90/90** |
 
-The first four job logs report 24 regression tests and 18 mutation-harness tests each. The research-core log reports 24 regression tests and 18 mutation outcomes. Across all six PRs, the review's 248/248 test total is reproduced by its accounting convention; the five engineering repositories exercised the same 18 targeted Core mutations, giving 90/90 repeated mutation kills. These are 18 distinct mutations repeated five times, not 90 unique mutations. The `.github` PR has no required-status-check exception beyond its advisory `governance` workflow; that workflow passed.
+I inspected all six job logs. Each of the five code repositories ran 24 Core regression tests and 18 dependency regression tests; `.github` ran 56 governance tests. The five code repositories each exercised the same targeted set of 18 Core mutations, for 90/90 repeated kills, not 90 unique mutations. The prior review reported 248/248 total tests; its aggregate omits the 18 dependency tests visible in the research-core job log. This record uses the log-derived 266 count and preserves the discrepancy for review. The `.github` workflow is advisory and passed.
 
 ChatGPT's ROLLOUT-REVIEW-001 reported direct API verification of all seven rulesets and main revisions and a GO within the observed scope. It also stated that it had not inspected the private execution package and could not access the effective-rules endpoint from its connector. In this documentation session, GitHub API reads independently confirmed all seven ruleset IDs active, the accepted main SHAs unchanged, and the required effective rules on the five standard targets and the `.github` exception. No prohibited push, force-push, deletion, or test merge was attempted. The negative server-side rejection behavior is therefore not directly demonstrated by these events.
 
