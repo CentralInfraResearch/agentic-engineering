@@ -1,6 +1,7 @@
 # CIR-05 — Evidence-Gated Agentic Engineering
 
-**Working manuscript v0.4 · 2026-12-13**  
+**Working manuscript v0.5 · 2026-12-13**
+
 **Claim:** CIR-05-C001, proposed. **Study type:** three engineering observations, not a controlled comparison. **Not peer reviewed.**
 
 ## Abstract
@@ -48,7 +49,11 @@ The three CIR-05 cases are repository-backed engineering observations, not a con
 
 ### Initial related work (not a systematic review)
 
-Recent empirical work studies different units and outcomes. The [METR randomized trial preprint](https://arxiv.org/abs/2507.09089) studies experienced open-source developers completing repository tasks with and without early-2025 AI tools; its task-level productivity design differs from these process-level, cross-agent correction observations. The [ESEM 2026 longitudinal study](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67) analyzes developer behavior before and after coding-agent adoption across repositories. It offers a useful comparison for behavioral measures, but does not make the present three cases causal evidence.
+The closest studies examine different units and interventions. The [METR randomized trial](https://arxiv.org/abs/2507.09089) randomly allowed or disallowed early-2025 AI tools for 246 repository tasks completed by 16 experienced open-source developers, measuring task-completion time. Its unit is an individual developer-task and its treatment is tool availability. The February 2026 [METR methods update](https://metr.org/blog/2026-02-24-uplift-update/) says a later, larger experiment produced an unreliable signal because developers increasingly declined tasks that required working without AI. This does not erase the earlier trial; it bounds both results to their respective designs and tool periods. Neither study evaluates a multi-stage workflow with externalized acceptance criteria, cross-agent implementation/review, repository CI evidence, and a separate owner decision.
+
+The ESEM 2026 longitudinal study covers 669 developers across 103 repositories, examines 11 behavior metrics, and uses 228 control developers in a difference-in-differences analysis. It reports no evidence that productive coding effort fell with agent adoption; documentation and testing activity increased, while review became faster, less detailed, and more permissive in patterns also seen in control repositories ([Hamza, Siemon & Awan, 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67)). Its unit is developer behavior before and after repository-level adoption, not individual defect-finding episodes or a manually coordinated cross-agent case. The results are relevant context for behavioral outcomes, but do not validate or contradict the present cases' descriptive event records.
+
+[CodeAgent](https://aclanthology.org/2024.emnlp-main.632/) evaluates an automated multi-agent code-review system on review tasks such as change/message inconsistency, vulnerability introduction, style adherence, and revision suggestions. CIR-05 instead records human-directed engineering cycles in which AI roles alternate across specification, implementation, review, and correction, with CI and owner gates. CodeAgent's benchmark outcomes therefore do not measure the process-level traceability or correction sequences reported here. Across all three comparisons, the distinction is in unit, treatment, and outcome—not an asserted superiority of CIC's workflow.
 
 This is a starting map, not a systematic literature review. A full comparison should record study design, participant and task populations, agent autonomy, review/verification mechanisms, outcome measures, and threats to validity before drawing any relation to CIR-05-C001.
 
@@ -98,4 +103,8 @@ The strongest supported statement is descriptive: in these three cases, versione
 
 A future comparison would need a prospectively defined eligible-task intake rule, comparable task and tool budgets, frozen outcome measures, retained unsuccessful tasks, cost/time capture, and consistent denominators. The three existing cases remain observations; CIR-05-C001 remains proposed and no research status changes.
 
-**References:** [CASE-001 source record](https://github.com/CentralInfraResearch/agentic-engineering/tree/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations); [CASE-003 merged documentation](https://github.com/CentralInfraResearch/agentic-engineering/blob/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations/CIR-05-CASE-003.md); [METR randomized trial](https://arxiv.org/abs/2507.09089); [CodeAgent, EMNLP 2024](https://aclanthology.org/2024.emnlp-main.632/); [ESEM 2026 developer behavior study](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67).
+## v0.5 revision note
+
+Added the pinned CASE-002 observation record; corrected the ESEM 2026 comparison with its sample, design, and findings; included METR's later methods update; and distinguished the CIC cases from the cited studies by unit, treatment, and outcome. No causal claim or research-status promotion is introduced.
+
+**References:** [CASE-001 source record](https://github.com/CentralInfraResearch/agentic-engineering/tree/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations); [CASE-002 prospective observation at its reviewed commit](https://github.com/CentralInfraResearch/agentic-engineering/blob/2f5bb057688ddf72a8d705820980c03d086c0119/experiments/observations/CIR-05-CASE-002.md); [CASE-003 merged documentation](https://github.com/CentralInfraResearch/agentic-engineering/blob/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations/CIR-05-CASE-003.md); [METR randomized trial](https://arxiv.org/abs/2507.09089); [METR February 2026 methods update](https://metr.org/blog/2026-02-24-uplift-update/); [CodeAgent, EMNLP 2024](https://aclanthology.org/2024.emnlp-main.632/); [ESEM 2026 developer behavior study](https://drops.dagstuhl.net/entities/document/10.4230/LIPIcs.ESEM.2026.67).
