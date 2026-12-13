@@ -9,13 +9,13 @@
 | Evidence item | Stable reference | Evidence class | Limit |
 |---|---|---|---|
 | P1 issue and scope | [research-core issue #7](https://github.com/CentralInfraResearch/research-core/issues/7) | GitHub issue record | The issue records requested scope, not implementation correctness |
+| P1 implementation | [research-core PR #8](https://github.com/CentralInfraResearch/research-core/pull/8) | GitHub PR/merge record | This is the implementation PR; issue #7 is its task/specification. Read exact reviewed commit/tree and post-merge runs from the PR/API before reuse |
 | Topic snapshot changes | Main-branch integrations listed below | GitHub commit/CI/artifact records | Artifacts have the retention and provenance properties of GitHub Actions artifacts |
 | CIR-01 | [CI run 49144258583](https://github.com/CentralInfraResearch/merkle-ci/actions/runs/49144258583), artifact [16689097012](https://github.com/CentralInfraResearch/merkle-ci/actions/runs/49144258583/artifacts/16689097012) | GitHub run/artifact metadata | Artifact content must be downloaded and independently verified before making a content-digest claim |
 | CIR-02 | [CI run 49144235406](https://github.com/CentralInfraResearch/semantic-primitives/actions/runs/49144235406), artifact [16688524173](https://github.com/CentralInfraResearch/semantic-primitives/actions/runs/49144235406/artifacts/16688524173) | GitHub run/artifact metadata | Same limitation |
 | CIR-03 | [CI run 49144241189](https://github.com/CentralInfraResearch/semantic-state/actions/runs/49144241189), artifact [16689012139](https://github.com/CentralInfraResearch/semantic-state/actions/runs/49144241189/artifacts/16689012139) | GitHub run/artifact metadata | Same limitation |
 | CIR-04 | [CI run 49144247024](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49144247024), artifact [16688154676](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49144247024/artifacts/16688154676) | GitHub run/artifact metadata | Same limitation |
 | CIR-05 | [CI run 49144252715](https://github.com/CentralInfraResearch/agentic-engineering/actions/runs/49144252715), artifact [16689285019](https://github.com/CentralInfraResearch/agentic-engineering/actions/runs/49144252715/artifacts/16689285019) | Successful retry run/artifact metadata | Earlier attempt artifact [16688073720](https://github.com/CentralInfraResearch/agentic-engineering/actions/runs/49144252715/artifacts/16688073720) must not be conflated with the successful attempt; retry timing was separately reviewed |
-| P1 merged implementation | [research-core PR #7](https://github.com/CentralInfraResearch/research-core/pull/7); topic PRs are linked in issue #7 | GitHub PR/merge records | Exact reviewed commit/tree and post-merge runs should be read from PR/API before reuse |
 
 ## P2 — Research MCP and transport correction
 
