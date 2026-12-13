@@ -12,3 +12,13 @@ GitHub records, local replay logs and participant accounts. ChatGPT supplied
 the specification and technical reviews for the observed task. Codex
 implemented the changes. The observation awaits separate human review.
 Engineering acceptance does not constitute scientific validation.
+
+OpenAI Codex drafted experiments/observations/CIR-05-CASE-003.md from
+public GitHub records and the relayed conversation, and inspected the
+rollout CI logs and ruleset readbacks. ChatGPT supplied the prospective
+specification and critical reviews reported in that record. SGZ made the
+owner decisions described there. Exact backend model versions, reasoning
+effort, human time and comparable token/cost data are not independently
+established for CASE-003. The engineering rollout is complete; the
+observation awaits separate human review and acceptance. Engineering
+acceptance does not constitute scientific validation.
