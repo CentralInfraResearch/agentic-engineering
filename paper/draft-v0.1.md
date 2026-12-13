@@ -38,3 +38,16 @@ The records separate technical review from owner acceptance. GitHub commits and 
 There is no matched A/B/C comparison, blinded assignment, held-out task set, independent replication, or comparable time/token/cost data. Measurement awareness may have changed later B cycles. Participants shared conceptual background, so the cases do not demonstrate independent rediscovery. Historical case documentation itself underwent review and correction.
 
 The next study should preregister eligible-task intake, retain unsuccessful and excluded cases, capture comparable effort and cost, and define outcomes before task results are known. Any future A/B/C comparison needs matched tasks, models, information access, budgets, and assignment rules. No causal claim is made in this draft.
+
+
+## Source-survey addendum (v0.2 · 2026-12-13)
+
+### Existing evidence boundary
+
+The three CIR-05 cases are repository-backed engineering observations, not a controlled comparison of AI systems. Their PRs, commit revisions, CI records, and review documents provide verifiable artifacts for particular events; attribution and portions of the interaction history remain participant reports. The cases share participants, conceptual background, and a manually coordinated Environment B workflow. Counts of findings or killed targeted mutations are not comparable measures of model quality.
+
+### Initial related work (not a systematic review)
+
+Recent empirical work studies different units and outcomes. The [METR randomized trial preprint](https://arxiv.org/abs/2507.09089) studies experienced open-source developers completing repository tasks with and without early-2025 AI tools; its task-level productivity design differs from these process-level, cross-agent correction observations. The [ESEM 2026 longitudinal study](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67) analyzes developer behavior before and after coding-agent adoption across repositories. It offers a useful comparison for behavioral measures, but does not make the present three cases causal evidence.
+
+This is a starting map, not a systematic literature review. A full comparison should record study design, participant and task populations, agent autonomy, review/verification mechanisms, outcome measures, and threats to validity before drawing any relation to CIR-05-C001.
