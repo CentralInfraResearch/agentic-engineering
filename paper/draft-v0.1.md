@@ -105,7 +105,7 @@ Added the pinned CASE-002 observation record; corrected the ESEM 2026 comparison
 
 ## Cross-stream research work observed during the current cycle
 
-A later conversation-directed work package advanced five existing research streams in parallel. This package was not separately preregistered as a new CIR-05 case, and its outcomes are not treated as a controlled comparison. The records preserve both successful characterizations and blocked or failed attempts.
+A later conversation-directed work package advanced five existing research streams in parallel. This package was not separately preregistered as a new CIR-05 case, and its outcomes are not treated as a controlled comparison. The records preserve both successful characterizations and blocked or failed attempts. The source-indexed event record is [CIR-RESEARCH-OBS-001](https://github.com/CentralInfraResearch/agentic-engineering/blob/b01d661e5ca2517b8e30b838df33b32a38d407b1/experiments/evidence/CIR-RESEARCH-OBS-001.md).
 
 The CIR-02 source audit produced five additional source-backed contrast candidates and an adjudication against seven earlier candidates. It was single-coder and non-blind; the candidate list is not a frozen denominator and no CIC mapping or measurement followed. The CIR-03 source review found that Forms materializes origin metadata but the pinned L2 bridge forwards values only; the Engine adapter reconstructs inputs as Authored. The requested value-only/origin-aware comparison therefore remains blocked by the upstream path and the absence of a source-defined origin-sensitive oracle. No substitute semantics were introduced.
 
