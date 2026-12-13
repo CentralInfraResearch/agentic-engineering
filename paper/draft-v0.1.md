@@ -1,12 +1,12 @@
 # CIR-05 — Evidence-Gated Agentic Engineering
 
-**Working manuscript v0.7 · 2026-12-13**
+**Working manuscript v0.8 · 2026-12-13**
 
 **Claim:** CIR-05-C001, proposed. **Study type:** three engineering observations, not a controlled comparison. **Not peer reviewed.**
 
 ## Abstract
 
-This manuscript examines three routine CentralInfraResearch engineering cycles conducted with externalized tasks, acceptance criteria, versioned artifacts, CI, cross-agent review, and separate owner decisions. The cycles covered integrity validation, dependency pinning, and repository governance. Their records describe test gaps, architectural and representation corrections, observation-channel diagnosis, and documentation corrections. The cases show that these events can be recorded and checked against repository and CI artifacts; they do not establish that externalization or cross-review caused better outcomes, that one model outperforms another, or that the process generalizes. CIR-05-C001 remains proposed.
+This manuscript examines three routine CentralInfraResearch engineering cycles conducted with externalized tasks, acceptance criteria, versioned artifacts, CI, cross-agent review, and separate owner decisions. The cycles covered integrity validation, dependency pinning, and repository governance. Their records describe test gaps, architectural and representation corrections, observation-channel diagnosis, and documentation corrections. A later conversation-directed five-stream work package is discussed separately as a non-preregistered observation, not as a fourth CASE. The records show that these events can be linked to repository and CI artifacts; they do not establish that externalization or cross-review caused better outcomes, that one model outperforms another, or that the process generalizes. CIR-05-C001 remains proposed.
 
 ## Research question
 
@@ -115,12 +115,16 @@ CIR-01's bounded synthetic positive/negative control subsequently passed in CI: 
 
 These observations illustrate the kinds of implementation, source-model, and evidence-boundary issues recorded in this work, but do not establish that the collaboration process caused their discovery or correction. The five streams have different tasks and evidence; their counts must not be compared as agent performance.
 
-## v0.7 revision note
-
-Updated the cross-stream record after the CIR-01 synthetic predictive-control CI passed. Preserved the failed attempts and bounded the result to the test-supplied closed-world fixture; no claim promotion or causal conclusion is introduced.
-
 ## v0.6 revision note
 
-Adds a cross-stream, explicitly non-preregistered observation based on the ongoing CIR-RESEARCH work package. It reports source-grounded outcomes and limitations, including the CIR-01 failing attempts and the CIR-03 upstream blocker. No claim status changes or causal conclusion is introduced.
+Added an initial cross-stream, explicitly non-preregistered observation from the ongoing CIR-RESEARCH work package, including source-grounded outcomes and limitations. No claim status changes or causal conclusion were introduced.
+
+## v0.7 revision note
+
+Updated the cross-stream record after the CIR-01 synthetic predictive-control CI passed. Preserved the failed attempts and bounded the result to the test-supplied closed-world fixture; no claim promotion or causal conclusion was introduced.
+
+## v0.8 revision note
+
+Clarified in the abstract that the later five-stream work package is not a fourth CASE and is not separately preregistered. Linked its source-indexed event record; claim status remains proposed.
 
 **References:** [CASE-001 source record](https://github.com/CentralInfraResearch/agentic-engineering/tree/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations); [CASE-002 prospective observation at its reviewed commit](https://github.com/CentralInfraResearch/agentic-engineering/blob/2f5bb057688ddf72a8d705820980c03d086c0119/experiments/observations/CIR-05-CASE-002.md); [CASE-003 merged documentation](https://github.com/CentralInfraResearch/agentic-engineering/blob/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations/CIR-05-CASE-003.md); [METR randomized trial](https://arxiv.org/abs/2507.09089); [METR February 2026 methods update](https://metr.org/blog/2026-02-24-uplift-update/); [CodeAgent, EMNLP 2024](https://aclanthology.org/2024.emnlp-main.632/); [ESEM 2026 developer behavior study](https://drops.dagstuhl.net/entities/document/10.4230/LIPIcs.ESEM.2026.67).
