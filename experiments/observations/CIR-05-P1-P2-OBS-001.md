@@ -1,6 +1,3 @@
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
 # CIR-05-P1-P2-OBS-001 — P1–P2 observation ledger
 
 **Version:** 0.1.0-draft · **Prepared:** 2026-12-13 · **Status:** review draft, not preregistration  
