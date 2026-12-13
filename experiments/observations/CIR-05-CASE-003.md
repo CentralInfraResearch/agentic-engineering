@@ -54,7 +54,7 @@ The revised [PR #1 head](https://github.com/CentralInfraResearch/.github/commit/
 
 After separate owner authorization, the merkle-ci pilot created ruleset [29379720](https://github.com/CentralInfraResearch/merkle-ci/rules/29379720). It targeted only `main`, used an empty bypass list and required the strict `integrity` check. A documentation-only pilot PR exercised the PR path ([merkle-ci #2](https://github.com/CentralInfraResearch/merkle-ci/pull/2), [CI](https://github.com/CentralInfraResearch/merkle-ci/actions/runs/49020462417)).
 
-A live ruleset response contained `dismissal_restriction` and `require_extra_approval_for_unattributed_changes`, which the accepted collector at `07be4c1` did not model. The collector conservatively reported unsupported/UNKNOWN. This was an observed representation gap, not evidence that the ruleset itself was invalid. SGZ explicitly redirected the fix to start from the accepted `07be4c1` main commit.
+A live ruleset response contained `dismissal_restriction` and `require_extra_approval_for_unattributed_changes`, which the accepted collector at `07be4c1` did not model. The collector conservatively reported unsupported/UNKNOWN. This was an observed representation gap, not evidence that the ruleset itself was invalid. The conversation attributes the instruction to use accepted main commit `07be4c1`—rather than the PR head `d3a6489`—to ChatGPT's technical review. SGZ's later acceptance of the correction and activation authorization were separate owner decisions.
 
 The correction preserved parameter presence and configured values separately from their current semantic effect. It modeled disabled dismissal restrictions, and the conditional extra-approval rule as inactive at zero required approvals and contextual when the count is positive. Unknown parameters and malformed or missing values remain UNKNOWN. The live pilot ruleset was not changed.
 
@@ -75,7 +75,7 @@ This diagnosis is documented as a participant execution report. It separates fai
 
 ## Owner decision and serial rollout
 
-The PREPARE-002 package contained target observations for the six remaining repositories, a shared snapshot, policy digest, and rollback plan. SGZ reported independently checking package checksums, target digests, uploaded files, revisions and CI records. The private evidence package and owner review records are not reproduced here; this public narrative does not independently establish their custody or provenance.
+The PREPARE-002 package contained target observations for the six remaining repositories, a shared snapshot, policy digest, and rollback plan. The conversation attributes the checksum, target-digest, uploaded-file, revision and CI rechecks to ChatGPT's technical evidence review. SGZ subsequently accepted the documented residual risks and authorized the rollout. The private evidence package and owner review records are not reproduced here; this public narrative does not independently establish their custody or provenance.
 
 After the explicit owner GO, the six repositories were activated serially. Before each creation, the live main SHA, unprotected state, local/effective rules and expected successful check were re-read. Each newly created ruleset was immediately read back, including active enforcement, target, bypass actors, rule types, required check and effective main rules. No mismatch triggered rollback. Main SHAs stayed unchanged.
 
@@ -89,19 +89,36 @@ After the explicit owner GO, the six repositories were activated serially. Befor
 | research-core | 29410271 | integrity | active; effective rules matched |
 | .github | 29410272 | none; approved PR-only exception | active; PR/deletion/non-fast-forward rules matched |
 
-The six rollout PRs were documentation-only drafts and remain unmerged:
+The six rollout PRs were documentation-only drafts and remain unmerged. I rechecked the original six CI-job logs and use the run-level classification below:
 
-| Repository | Draft PR and check | Regression tests in CI | Targeted mutations |
-| --- | --- | ---: | ---: |
-| semantic-primitives | [#2](https://github.com/CentralInfraResearch/semantic-primitives/pull/2) · [CI](https://github.com/CentralInfraResearch/semantic-primitives/actions/runs/49105185914) | 24 Core + 18 dependency | 18/18 |
-| semantic-state | [#2](https://github.com/CentralInfraResearch/semantic-state/pull/2) · [CI](https://github.com/CentralInfraResearch/semantic-state/actions/runs/49105437286) | 24 Core + 18 dependency | 18/18 |
-| verifiable-state-transitions | [#2](https://github.com/CentralInfraResearch/verifiable-state-transitions/pull/2) · [CI](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49105475941) | 24 Core + 18 dependency | 18/18 |
-| agentic-engineering | [#4](https://github.com/CentralInfraResearch/agentic-engineering/pull/4) · [CI](https://github.com/CentralInfraResearch/agentic-engineering/actions/runs/49105520513) | 24 Core + 18 dependency | 18/18 |
-| research-core | [#5](https://github.com/CentralInfraResearch/research-core/pull/5) · [CI](https://github.com/CentralInfraResearch/research-core/actions/runs/49105556249) | 24 Core + 18 dependency | 18/18 |
-| .github | [#3](https://github.com/CentralInfraResearch/.github/pull/3) · [CI](https://github.com/CentralInfraResearch/.github/actions/runs/49105586391) | 56 governance | — |
-| **Total** | **6/6 CI PASS** | **266/266** | **90/90** |
+| Repository | Draft PR and check | Core regression | Dependency regression | Governance regression | Mutation executions |
+| --- | --- | ---: | ---: | ---: | ---: |
+| semantic-primitives | [#2](https://github.com/CentralInfraResearch/semantic-primitives/pull/2) · [CI](https://github.com/CentralInfraResearch/semantic-primitives/actions/runs/49105185914) | 24 | 18 | — | 18/18 |
+| semantic-state | [#2](https://github.com/CentralInfraResearch/semantic-state/pull/2) · [CI](https://github.com/CentralInfraResearch/semantic-state/actions/runs/49105437286) | 24 | 18 | — | 18/18 |
+| verifiable-state-transitions | [#2](https://github.com/CentralInfraResearch/verifiable-state-transitions/pull/2) · [CI](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49105475941) | 24 | 18 | — | 18/18 |
+| agentic-engineering | [#4](https://github.com/CentralInfraResearch/agentic-engineering/pull/4) · [CI](https://github.com/CentralInfraResearch/agentic-engineering/actions/runs/49105520513) | 24 | 18 | — | 18/18 |
+| research-core | [#5](https://github.com/CentralInfraResearch/research-core/pull/5) · [CI](https://github.com/CentralInfraResearch/research-core/actions/runs/49105556249) | 24 | — | — | 18/18 |
+| .github | [#3](https://github.com/CentralInfraResearch/.github/pull/3) · [CI](https://github.com/CentralInfraResearch/.github/actions/runs/49105586391) | — | — | 56 | — |
+| **Total** | **6/6 CI PASS** | **120** | **72** | **56** | **90/90** |
 
-I inspected all six job logs. Each of the five code repositories ran 24 Core regression tests and 18 dependency regression tests; `.github` ran 56 governance tests. The five code repositories each exercised the same targeted set of 18 Core mutations, for 90/90 repeated kills, not 90 unique mutations. The prior review reported 248/248 total tests; its aggregate omits the 18 dependency tests visible in the research-core job log. This record uses the log-derived 266 count and preserves the discrepancy for review. The `.github` workflow is advisory and passed.
+**248/248 regression test executions.** The five code repositories exercised the same set of 18 Core mutations, giving 90/90 repeated mutation kills. These are 18 distinct mutations repeated five times, not 90 unique mutations.
+
+The preceding draft incorrectly stated 266 tests, attributing an 18-test dependency suite to the original research-core rollout job. Rechecking that exact job log (run 49105556249, job 151053237455) shows 24 tests followed by the mutation script, without a separate dependency suite. The 18-test suite was visible in the separate CASE-003 documentation PR's own CI run, not the research-core rollout PR. The earlier 266 statement is retained here as a documentation correction event; it is not the final rollout count.
+
+### Ruleset and PR-check timeline
+
+All timestamps below are 2026-12-13 CET (UTC+01:00), read from the six ruleset records and their corresponding GitHub check-run records.
+
+| Repository | Ruleset created | PR check started | PR check completed |
+| --- | --- | --- | --- |
+| semantic-primitives | 12:40:14 | 12:41:55 | 12:42:06 |
+| semantic-state | 12:43:36 | 12:44:43 | 12:44:57 |
+| verifiable-state-transitions | 12:43:40 | 12:45:08 | 12:45:21 |
+| agentic-engineering | 12:43:44 | 12:45:34 | 12:45:44 |
+| research-core | 12:43:48 | 12:45:57 | 12:46:05 |
+| .github | 12:43:52 | 12:46:16 | 12:46:19 |
+
+The semantic-primitives check completed before the semantic-state ruleset was created. The remaining four rulesets (verifiable-state-transitions through .github) were created within seconds, before the semantic-state PR check had started or completed. The draft PRs and their checks were then created/run after the activation batch. Thus target order and immediate ruleset readbacks were correct, but the runbook's repository-by-repository wait for each PR CI result before proceeding was not followed after semantic-state. The cause is UNKNOWN in the available execution record; no private execution log was reviewed. All six checks later completed successfully. No live governance change is proposed by this finding.
 
 ChatGPT's ROLLOUT-REVIEW-001 reported direct API verification of all seven rulesets and main revisions and a GO within the observed scope. It also stated that it had not inspected the private execution package and could not access the effective-rules endpoint from its connector. In this documentation session, GitHub API reads independently confirmed all seven ruleset IDs active, the accepted main SHAs unchanged, and the required effective rules on the five standard targets and the `.github` exception. No prohibited push, force-push, deletion, or test merge was attempted. The negative server-side rejection behavior is therefore not directly demonstrated by these events.
 
@@ -114,6 +131,9 @@ ChatGPT's ROLLOUT-REVIEW-001 reported direct API verification of all seven rules
 | Live ruleset fields unsupported | GitHub API response supplied new information; the accepted collector returned UNKNOWN; documented API semantics informed the projection change; fixture, tests and read-only live replay followed. | Versioned fixture/code/CI and live-readback report |
 | F001-A / F001-B | ChatGPT review identified fixture-integrity and end-to-end replay evidence gaps; Codex added checks; CI passed. | Review report + versioned tests and CI |
 | Transport UNKNOWN | Codex diagnosed environment-dependent observation failure; direct GET comparison distinguished it from collector logic; collector stayed unchanged. | Participant execution report; sandbox environment not independently examined |
+| Initial rollout test-total correction | Codex's earlier draft reported 266 after assigning an 18-test suite from the later documentation PR to the original research-core rollout job. Recheck of the exact rollout run showed 24 regression tests plus the mutation script; final total: 248. | Original GitHub job logs; later documentation CI; review correction |
+| Rollout pacing | Ruleset and check-run timestamps show the first gate completed before target two, but targets three through six were activated before the semantic-state check completed. Cause remains UNKNOWN. | GitHub ruleset and check-run timestamps |
+| Attribution correction | The conversation attributes PREPARE-002 checksum review and the 07be4c1 baseline instruction to ChatGPT's technical review. SGZ's risk acceptance and activation GO are separate owner decisions. The prior draft conflated these roles. | Conversation attribution; private evidence package not independently reviewed here |
 
 Unknown origin remains `unknown`; implementation role alone does not establish personal responsibility for a defect.
 
