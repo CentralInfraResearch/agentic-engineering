@@ -1,0 +1,137 @@
+# Evidence-Gated Agentic Engineering: Three Observational Cases
+
+**Working manuscript v0.9 · 2026-12-13**  
+**Claim:** CIR-05-C001 — proposed  
+**Study design:** Three engineering observations; not a controlled comparison  
+**Status:** Draft; not peer reviewed
+
+## Abstract
+
+This paper describes three CentralInfraResearch engineering cases in which tasks and acceptance criteria were externalized, work was versioned, CI supplied machine-checkable results, AI agents reviewed or corrected work, and owner decisions remained separate. The cases concerned an integrity gate (CASE-001), dependency pinning (CASE-002), and repository governance (CASE-003). Their records include test-adequacy gaps, specification and representation issues, evidence and observation-channel problems, execution-procedure deviations, and corrections to the resulting documentation.
+
+The records support a bounded descriptive conclusion: in these cases, selected task, code, review, CI, correction, and owner-decision events can be connected to repository evidence, while some attribution and interaction details remain participant-reported. They do not establish that externalized criteria or cross-agent review caused better outcomes, that one model outperforms another, or that the process generalizes. A later conversation-directed work package across five research streams is reported separately; it is not a fourth CASE and was not separately preregistered. CIR-05-C001 remains proposed. No confirmatory result is available.
+
+## 1. Introduction
+
+Long-running engineering work distributes requirements, implementation decisions, evidence, and acceptance across people, tools, and revisions. This creates a practical question: can an agent-independent record of tasks, acceptance criteria, code changes, validation, review, correction, and owner decisions make engineering work more consistent and inspectable over time?
+
+This paper examines three naturally arising engineering cycles from the CentralInfraResearch (CIR) project. Each used externalized task instructions and acceptance criteria, versioned repository changes, automated CI, critical review, and a distinct owner decision. The cases were manually coordinated in Environment B. Participants knew the CentralInfraCore (CIC) conceptual background and built on each other’s work.
+
+The cases were not designed as a controlled comparison. CASE-001 was documented retrospectively; CASE-002 and CASE-003 were prospectively registered. They provide observations about process and evidence, not estimates of treatment effects.
+
+### Research question
+
+**How do externalized tasks, acceptance criteria, versioned evidence, cross-agent review, and separate owner decisions operate during routine engineering work, and what correction events can be verified in the resulting records?**
+
+The broader claim, CIR-05-C001, asks whether agent-independent externalization of knowledge and acceptance criteria improves long-horizon engineering consistency. The three observations do not answer that causal question. The claim remains proposed, and this paper reports no confirmatory result.
+
+## 2. Related work
+
+Prior studies examine different units, interventions, and outcomes.
+
+The [METR randomized trial](https://arxiv.org/abs/2507.09089) randomly allowed or disallowed early-2025 AI tools for 246 repository tasks completed by 16 experienced open-source developers, measuring task-completion time. Its unit is a developer-task and its treatment is tool availability. The February 2026 [METR methods update](https://metr.org/blog/2026-02-24-uplift-update/) reports that a later, larger experiment produced an unreliable signal because developers increasingly declined tasks requiring work without AI. The update bounds the later result to its design and tool period; it does not erase the earlier trial. Neither study evaluates the multi-stage, manually coordinated workflow documented here, with externalized acceptance criteria, cross-agent implementation and review, repository CI evidence, and separate owner decisions.
+
+The ESEM 2026 longitudinal study covers 669 developers across 103 repositories, examines 11 behavior metrics, and uses 228 control developers in a difference-in-differences analysis. It reports no evidence that productive coding effort fell with agent adoption; documentation and testing activity increased, while review became faster, less detailed, and more permissive in patterns also seen among control repositories ([Hamza, Siemon & Awan, 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67)). Its unit is developer behavior before and after repository-level adoption, rather than individual defect-finding episodes or a manually coordinated cross-agent case.
+
+[CodeAgent](https://aclanthology.org/2024.emnlp-main.632/) evaluates an automated multi-agent code-review system on tasks including change/message inconsistency, vulnerability introduction, style adherence, and revision suggestions. CIR-05 instead records human-directed engineering cycles in which AI roles alternate across specification, implementation, review, and correction, with CI and owner gates.
+
+These works are relevant context, but their units, interventions, and outcomes differ. This paper does not claim that the CIR workflow is superior to the approaches studied in those publications.
+
+## 3. Method and design
+
+### 3.1 Cases and workflow
+
+The observational unit is an engineering task and its documented event sequence. CASE-002 included implementation in five topic repositories, but those repositories shared a task, implementation, and tests; they are deployment instances, not five independent cases.
+
+The observed process can be represented as:
+
+`specification → implementation → evidence → review → correction → revalidation → owner decision`
+
+This is a description of the workflow, not a causal model. A review finding was not treated as an established implementation defect until evidence characterized it. An absent test, an unavailable observation, a code defect, and a documentation error are different event types.
+
+### 3.2 Evidence and attribution
+
+Repository commits, pinned source files, CI records, test results, and versioned case documents support specific claims about revisions and recorded job outcomes. Conversation records and owner-decision records support parts of the interaction history and role attribution. These sources do not, by themselves, prove causal contribution or independent scientific validity. Where origin or responsibility is not established, attribution remains uncertain.
+
+The case documents and source revisions are linked in the References. CASE-002 is linked at the reviewed commit; CASE-003 is linked at its merged documentation commit. The later five-stream observation has a separate source-indexed record.
+
+### 3.3 Interpretation
+
+Findings and mutation counts are reported only within their stated test sets and scopes. They are not combined into an agent-performance score. The cases differed in task, review scope, controls, evidence availability, and timing.
+
+## 4. Implementation and source basis
+
+The cases arose from routine work in the existing CIR repositories. Their records describe versioned task instructions, repository branches and pull requests, automated integrity or regression checks, review findings, corrective commits, and owner decisions. CASE-003 additionally used live GitHub observations and repository governance rulesets.
+
+The paper’s implementation-level statements are bounded by the linked case records and their cited repository and CI sources. A successful CI run verifies the checks that ran at a specified revision; it does not establish that the check suite is complete or that a research claim is valid. Similarly, a digest can establish byte identity relative to a value, but it does not alone identify who produced or accepted the content.
+
+## 5. Results and evidence
+
+### 5.1 CASE-001 — Core integrity gate
+
+A real integrity-gate task was identified for retrospective observation. The recorded cycle reports that Codex review and targeted mutation controls exposed six test gaps. Subsequent tests killed all 18 targeted mutations while the validator and schemas remained unchanged. The mutation set was targeted and had no held-out portion. Time, token, and comparable cost data are unavailable. This case is not an independent replication.
+
+### 5.2 CASE-002 — Dependency pinning
+
+One dependency-pinning task was implemented across five topic repositories. Review identified two missing negative controls in the dependency checker: an isolated upstream-worktree comparison and a Git replacement-object control. The corrective tests addressed both. The cycle also recorded a clarification to the specification and separate owner acceptance. The five deployments shared the implementation and tests, limiting their independence.
+
+### 5.3 CASE-003 — Repository governance
+
+A governance model was implemented, reviewed, corrected using live GitHub API observations, and rolled out under separate owner authorization. The event record includes architecture, normalization, evidence, transport, execution-pacing, and documentation-attribution corrections.
+
+The rollout reached seven active repository rulesets. The organization-wide inventory remained UNKNOWN where access was unavailable even while repository-specific rulesets could be read back. Negative server-side rejection behavior was not directly demonstrated. Timestamp review also showed that later activations proceeded before all prior CI jobs had completed. This was documented as a procedural deviation; its cause remains unknown.
+
+### 5.4 Cross-case patterns
+
+Across the three cases, correction targets included implementation, test design, specification, representation, evidence integrity, observation environment, execution procedure, and reporting. This taxonomy is descriptive and was refined during case documentation.
+
+The records show why evidence type matters. In CASE-002, an isolated negative control was needed because a combined test could let a changed local file mask the missing upstream-worktree check. In CASE-003, a sandbox transport error was diagnosed separately from remote repository state, so the collector was not changed merely because one observation channel failed. Later, rollout timestamps exposed a process deviation even though the rollout completed. Subsequent review also corrected an earlier test-count statement against the original CI job logs.
+
+These examples show that technical events and claims about those events can themselves require correction. They do not show that the workflow caused fewer defects or that cross-agent review is superior to same-agent or human-only review.
+
+### 5.5 Later five-stream work package: separate, non-preregistered observation
+
+After the three cases, a conversation-directed work package advanced five existing research streams in parallel. It is not a fourth CASE, was not separately preregistered, and is not treated as a controlled comparison. Its source-indexed event record preserves successful characterizations, blocked work, failed attempts, and attribution limits ([CIR-RESEARCH-OBS-001](https://github.com/CentralInfraResearch/agentic-engineering/blob/b01d661e5ca2517b8e30b838df33b32a38d407b1/experiments/evidence/CIR-RESEARCH-OBS-001.md)).
+
+In CIR-02, a second source audit produced five additional source-backed contrast candidates and an adjudication against seven earlier candidates. The audit was single-coder and non-blind; the candidate list is not a frozen denominator, and no CIC mapping or measurement followed.
+
+In CIR-03, source review found that Forms materializes origin metadata, while the pinned L2 bridge forwards values only and the Engine adapter reconstructs inputs as Authored. A value-only/origin-aware comparison remained blocked by the upstream path and the absence of a source-defined origin-sensitive oracle. No substitute semantics were introduced.
+
+In CIR-04, runnable controls against pinned source characterized three serialization/root-equality hypotheses. They establish the tested function-level equalities, not accepted-object reachability, consumer-level meaning, or a security consequence.
+
+In CIR-01, a bounded synthetic positive/negative control passed in CI. A byte-verified static closure combined with a test-supplied closed-world receipt yielded `REUSE` for an unchanged child, then `RERUN` after an imported source change, followed by the expected failing child run. The test asserts the imported module’s source path and disables Python bytecode caching; a controlled follow-up found that rapid same-size source replacement with bytecode caching enabled had allowed the child to keep passing. The earlier attempts are retained in CI history: an initial failure ([run 49169516022](https://github.com/CentralInfraResearch/merkle-ci/actions/runs/49169516022)), a syntax error ([run 49169971112](https://github.com/CentralInfraResearch/merkle-ci/actions/runs/49169971112)), a changed-dependency child that unexpectedly passed ([run 49170176096](https://github.com/CentralInfraResearch/merkle-ci/actions/runs/49170176096)), and the earlier syntax and collector investigations ([runs 49168954054](https://github.com/CentralInfraResearch/merkle-ci/actions/runs/49168954054), [49169187024](https://github.com/CentralInfraResearch/merkle-ci/actions/runs/49169187024), [49169385473](https://github.com/CentralInfraResearch/merkle-ci/actions/runs/49169385473)). The final bounded result does not establish complete or authenticated runtime dependency evidence. The real OS tracer continues to report incomplete coverage and is ineligible for prediction; Click measurement remains on hold.
+
+The CIR-05 event record distinguishes platform records from participant statements and keeps the earlier HTTP 403 access event separate from the later artifact-download HTTP 401. The owner reported that the earlier broad token would not be revoked; that statement is not provider-side evidence. Token-provider status, rotation, and actual exposure remain UNKNOWN. These five workstreams had different tasks and evidence, so their event counts must not be compared as agent performance.
+
+## 6. Discussion
+
+The strongest supported conclusion is descriptive: in three engineering observations, versioned task and acceptance artifacts, repository changes, CI runs, review, correction records, and distinct owner decisions formed an inspectable event sequence. The record also preserves uncertainty and failures, including procedural deviations and later corrections to summaries.
+
+This does not establish that externalization or cross-review produced the observed corrections. The participants shared context, the tasks were not matched, and review effort and evidence availability differed. A later reviewer may detect an issue because of the review scope or a targeted control, not because of a general capability difference between agents. The five-stream work adds examples of research-specific engineering and source analysis but does not expand the three-case design or provide a comparison condition.
+
+Repository and CI evidence strengthens traceability for selected technical events. It does not settle attribution, causal contribution, or the completeness of an observation. For example, an UNKNOWN caused by a transport failure cannot be interpreted as a negative observation of the remote system; a passing test suite cannot establish research completeness; and a digest does not prove authorship or human acceptance.
+
+## 7. Limitations
+
+This is a small observational study with three non-independent cases. There is no matched A/B/C comparison, blinded assignment, held-out task set, independent replication, or comparable time, token, or cost data. CASE-001 is retrospective; CASE-002 and CASE-003 were prospectively registered, but later research work must not be reclassified as preregistered. Measurement awareness may have changed later B cycles. Participants knew the CIC conceptual background and built on each other’s work, so the cases do not demonstrate independent rediscovery.
+
+Mutation results concern targeted sets rather than held-out mutations. The five-repository CASE-002 rollout shares implementation and tests. CASE-003’s server-side rejection behavior was not directly demonstrated, and the cause of the CI-pacing deviation is unknown. Some role attribution and interaction history rely on participant records. The later five-stream work was conversation-directed and non-preregistered; CIR-02 lacks a frozen denominator, CIR-03’s origin-aware path remains blocked, CIR-04’s controls are characterization rather than security-impact evidence, and CIR-01’s positive reuse result relies on a synthetic closed-world receipt. The real tracer’s coverage remains incomplete. The token-provider state is UNKNOWN.
+
+The related-work discussion is selective, not a systematic review. The paper does not provide confirmatory evidence for CIR-05-C001.
+
+## 8. Conclusion
+
+Three naturally occurring engineering cases provide repository-linked observations of externalized tasks, review, correction, validation, and separate owner decisions. They show that an event sequence can be made inspectable while retaining failed attempts, unknowns, and attribution limits. They do not establish a causal benefit, comparative agent performance, or generalizability.
+
+CIR-05-C001 remains proposed. No confirmatory result is available. A future study would need prospectively defined eligible-task intake, retained unsuccessful and excluded cases, comparable effort and cost capture, and outcomes specified before results are known. Any A/B/C comparison would also need matched tasks, models, information access, budgets, and assignment rules.
+
+## References
+
+- [CASE-001 source record and repository history](https://github.com/CentralInfraResearch/agentic-engineering/tree/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations).
+- [CASE-002 prospective observation at its reviewed commit](https://github.com/CentralInfraResearch/agentic-engineering/blob/2f5bb057688ddf72a8d705820980c03d086c0119/experiments/observations/CIR-05-CASE-002.md).
+- [CASE-003 merged documentation](https://github.com/CentralInfraResearch/agentic-engineering/blob/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations/CIR-05-CASE-003.md).
+- [CIR-RESEARCH-OBS-001 source-indexed event record](https://github.com/CentralInfraResearch/agentic-engineering/blob/b01d661e5ca2517b8e30b838df33b32a38d407b1/experiments/evidence/CIR-RESEARCH-OBS-001.md).
+- [METR randomized trial](https://arxiv.org/abs/2507.09089).
+- [METR February 2026 methods update](https://metr.org/blog/2026-02-24-uplift-update/).
+- Hamza, Siemon & Awan (2026), [ESEM 2026 developer behavior study](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67).
+- [CodeAgent, EMNLP 2024](https://aclanthology.org/2024.emnlp-main.632/).

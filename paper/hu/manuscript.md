@@ -1,0 +1,137 @@
+# Evidenciakapuval szabályozott agentikus mérnöki munka: három megfigyeléses eset
+
+**Munkakézirat v0.9 · 2026-12-13**  
+**Állítás:** CIR-05-C001 — proposed  
+**Vizsgálati terv:** három mérnöki megfigyelés; nem kontrollált összehasonlítás  
+**Státusz:** draft; szakmai lektorálás még nem történt
+
+## Absztrakt
+
+A tanulmány három CentralInfraResearch mérnöki esetet mutat be. Ezekben a feladatokat és elfogadási kritériumokat külső dokumentumok rögzítették, a munka verziózott volt, a CI géppel ellenőrizhető eredményeket adott, AI-ügynökök review-t vagy korrekciót végeztek, a tulajdonosi döntések pedig külön maradtak. Az esetek integritáskapuról (CASE-001), függőség-rögzítésről (CASE-002) és repository-governance-ról (CASE-003) szóltak. A rekordok tesztelési hiányokat, specifikációs és reprezentációs problémákat, evidenciakezelési és megfigyelési csatornahibákat, eljárási eltéréseket, valamint a dokumentáció későbbi javításait őrzik meg.
+
+A dokumentumok korlátozott, leíró következtetést támasztanak alá: ezekben az esetekben kiválasztott feladat-, kód-, review-, CI-, korrekciós és tulajdonosi döntési események repository-evidenciához kapcsolhatók, miközben egyes attribúciós és interakciós részletek résztvevői beszámolókon alapulnak. Nem bizonyítják, hogy a külső kritériumrögzítés vagy a keresztellenőrzés jobb eredményt okozott, hogy az egyik modell felülmúlja a másikat, vagy hogy a folyamat általánosítható. Egy későbbi, beszélgetésben irányított, öt kutatási szálat érintő munkacsomagot külön közlünk; az nem negyedik CASE, és nem történt rá külön előzetes regisztráció. A CIR-05-C001 továbbra is proposed. Megerősítő eredmény nincs.
+
+## 1. Bevezetés
+
+A hosszú mérnöki feladatok követelményeket, implementációs döntéseket, evidenciát és elfogadást osztanak el emberek, eszközök és revíziók között. Gyakorlati kérdés, hogy a feladatokat, elfogadási kritériumokat, kódváltozásokat, validációt, review-t, korrekciókat és tulajdonosi döntéseket összekapcsoló, ügynöktől független rekord javíthatja-e a mérnöki munka következetességét és ellenőrizhetőségét hosszabb időtávon.
+
+A tanulmány három, a CentralInfraResearch (CIR) projektben természetes módon kialakult mérnöki ciklust vizsgál. Mindháromban külső feladatleírás és elfogadási kritérium, verziózott repository-változás, automatizált CI, kritikai review és külön tulajdonosi döntés szerepelt. Az eseteket kézzel koordinálták, B környezetben. A résztvevők ismerték a CentralInfraCore (CIC) fogalmi hátterét, és egymás munkájára építettek.
+
+Az esetek nem kontrollált összehasonlításra készültek. A CASE-001 retrospektív dokumentáció; a CASE-002 és CASE-003 prospektív regisztrációjú. Folyamat- és evidenciamegfigyeléseket adnak, nem kezelési hatásbecslést.
+
+### Kutatási kérdés
+
+**Hogyan működik a külső feladatrögzítés, az elfogadási kritériumok, a verziózott evidencia, az ügynökök közötti review és a külön tulajdonosi döntés rutinszerű mérnöki munkában, és milyen korrekciós események ellenőrizhetők az így létrejött rekordokból?**
+
+A tágabb CIR-05-C001 állítás azt kérdezi, hogy a tudás és elfogadási kritériumok ügynöktől független rögzítése javítja-e a hosszú távú mérnöki következetességet. A három megfigyelés erre az oksági kérdésre nem válaszol. Az állítás proposed marad, és a tanulmány nem közöl megerősítő eredményt.
+
+## 2. Kapcsolódó munkák
+
+A korábbi vizsgálatok eltérő egységeket, beavatkozásokat és kimeneteket elemeznek.
+
+A [METR randomizált vizsgálata](https://arxiv.org/abs/2507.09089) 16 tapasztalt nyílt forrású fejlesztő 246 repository-feladatában véletlenszerűen engedélyezte vagy tiltotta a 2025 eleji AI-eszközöket, és a feladatvégzési időt mérte. Megfigyelési egysége a fejlesztő-feladat, beavatkozása az eszköz elérhetősége. A [METR 2026. februári módszertani frissítése](https://metr.org/blog/2026-02-24-uplift-update/) szerint egy későbbi, nagyobb kísérlet megbízhatatlan jelzést adott, mert a fejlesztők egyre gyakrabban utasították vissza az AI nélküli munkát igénylő feladatokat. A frissítés a későbbi eredményt annak tervéhez és eszközidőszakához köti, nem érvényteleníti a korábbi vizsgálatot. Egyik munka sem értékeli az itt dokumentált, többfázisú, kézzel koordinált folyamatot külső elfogadási kritériumokkal, ügynökök közötti implementációval és review-val, repository-CI-evidenciával, valamint külön tulajdonosi döntésekkel.
+
+Az ESEM 2026 longitudinális tanulmánya 103 repository 669 fejlesztőjét követi, 11 viselkedési metrikát vizsgál, és különbségek különbsége módszert alkalmaz 228 kontrollfejlesztővel. Nem talált bizonyítékot arra, hogy az AI-ügynökök alkalmazásával csökkent volna a produktív kódolási erőfeszítés; a dokumentációs és tesztelési aktivitás nőtt, a review gyorsabbá, kevésbé részletessé és megengedőbbé vált, de hasonló minták a kontrollrepositorykban is megjelentek ([Hamza, Siemon és Awan, 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67)). Egysége a fejlesztői viselkedés a repositoryszintű bevezetés előtt és után, nem az egyedi hibafelismerési esemény vagy kézzel koordinált, ügynökök közötti eset.
+
+A [CodeAgent](https://aclanthology.org/2024.emnlp-main.632/) automatizált, többügynökös kódreview-rendszert értékel olyan feladatokon, mint a változás és üzenet ellentmondása, sebezhetőség-bevezetés, stílus és javítási javaslat. A CIR-05 ezzel szemben ember által irányított mérnöki ciklusokat rögzít, amelyekben az AI-szerepek specifikáció, implementáció, review és korrekció között váltanak, CI- és tulajdonosi kapukkal.
+
+Ezek releváns kontextust adnak, de egységük, beavatkozásuk és kimenetük eltér. A tanulmány nem állítja, hogy a CIR-munkafolyamat jobb lenne az említett megközelítéseknél.
+
+## 3. Módszer és vizsgálati terv
+
+### 3.1 Esetek és munkafolyamat
+
+A megfigyelési egység egy mérnöki feladat és annak dokumentált eseménysora. A CASE-002 öt témarepositoryban valósult meg, de a repositoryk közös feladatot, implementációt és teszteket használtak; telepítési példányok, nem öt független eset.
+
+A megfigyelt folyamat:
+
+**specifikáció → implementáció → evidencia → review → korrekció → újravalidálás → tulajdonosi döntés**
+
+Ez a munkafolyamat leírása, nem oksági modell. A review-findingot nem kezeltük igazolt implementációs hibaként, amíg evidencia nem jellemezte. A hiányzó teszt, az elérhetetlen megfigyelés, a kódhiba és a dokumentációs hiba külön eseménytípus.
+
+### 3.2 Evidencia és attribúció
+
+A commitok, rögzített forrásfájlok, CI-rekordok, teszteredmények és verziózott esetdokumentumok konkrét állításokat támasztanak alá revíziókról és naplózott futásokról. A beszélgetési rekordok és tulajdonosi döntési rekordok az interakciótörténet és szerepkiosztás egyes elemeit támasztják alá. Ezek önmagukban nem bizonyítják az oksági hozzájárulást vagy a független tudományos érvényességet. Ha az eredet vagy felelősség nem bizonyított, az attribúció bizonytalan marad.
+
+Az esetdokumentumok és forrásrevíziók a hivatkozásokban szerepelnek. A CASE-002-t a review-zott commitnál, a CASE-003-at a merge-elt dokumentációs commitnál hivatkozzuk. A későbbi öt szál külön, forrásindexelt rekordot kapott.
+
+### 3.3 Értelmezés
+
+A findingokat és mutációszámokat csak a megadott tesztkészlet és hatókör szerint jelentjük. Nem vonjuk össze őket ügynökteljesítmény-mutatóvá. Az esetek feladata, review-hatókörük, kontrolljaik, evidenciaelérhetőségük és időzítésük eltért.
+
+## 4. Implementáció és forrásalap
+
+Az esetek a meglévő CIR-repositoryk rutinszerű munkájából származnak. Rekordjaik verziózott feladatleírásokat, repository-ágakat és pull requesteket, automatizált integritási vagy regressziós ellenőrzéseket, review-findingokat, korrekciós commitokat és tulajdonosi döntéseket írnak le. A CASE-003 élő GitHub-megfigyeléseket és repository-governance ruleseteket is használt.
+
+Az implementációra vonatkozó állításokat a hivatkozott esetrekordok és CI-források korlátozzák. A sikeres CI azt igazolja, hogy egy adott revízión mely ellenőrzések futottak le; nem bizonyítja, hogy a tesztkészlet teljes vagy a kutatási állítás igaz. Hasonlóképpen egy digest értékhez viszonyított bájtazonosságot igazolhat, de önmagában nem azonosítja, ki állította elő vagy fogadta el a tartalmat.
+
+## 5. Eredmények és evidencia
+
+### 5.1 CASE-001 — Core-integritáskapu
+
+Egy valós integritáskapu-feladatot retrospektív megfigyelésre választottak. A rekord szerint a Codex review-ja és célzott mutációs kontrolljai hat tesztelési hiányt tártak fel. A későbbi tesztek mind a 18 célzott mutációt megölték, miközben a validátor és a sémák változatlanok maradtak. A mutációkészlet célzott volt, nem tartalmazott elkülönített, visszatartott részt. Idő-, token- és összehasonlítható költségadat nincs. Az eset nem független reprodukció.
+
+### 5.2 CASE-002 — Függőség rögzítése
+
+Egy függőségrögzítési feladatot öt témarepositoryban valósítottak meg. A review két hiányzó negatív kontrollt azonosított a függőség-ellenőrzőben: az izolált upstream munkafakönyvtár-összehasonlítást és a Git replacement objektum kontrollját. A korrekciós tesztek mindkettőt kezelték. A ciklus specifikációpontosítást és külön tulajdonosi elfogadást is rögzített. Az öt telepítés közös implementációt és teszteket használt, ezért nem függetlenek.
+
+### 5.3 CASE-003 — Repository-governance
+
+A governance-modellt implementálták, review-zták, élő GitHub API-megfigyelések alapján korrigálták, majd külön tulajdonosi felhatalmazás mellett vezették be. Az eseményrekord architekturális, normalizációs, evidencia-, transport-, végrehajtási ütemezési és dokumentációs attribúciós korrekciókat tartalmaz.
+
+A rollout hét aktív repository-rulesetig jutott. A szervezeti szintű leltár ott UNKNOWN maradt, ahol nem volt hozzáférés, miközben az egyes repositoryk szabályai visszaolvashatók voltak. A szerveroldali elutasító viselkedést nem demonstrálták közvetlenül. Az időbélyegek azt is kimutatták, hogy a későbbi aktiválások a korábbi CI-futások befejezése előtt történtek. Ezt eljárási eltérésként dokumentálták; oka ismeretlen maradt.
+
+### 5.4 Esetek közötti mintázatok
+
+A három esetben a korrekciók tárgya volt implementáció, teszttervezés, specifikáció, reprezentáció, evidenciaintegritás, megfigyelési környezet, végrehajtási eljárás és jelentéskészítés. Ez leíró taxonómia, amely az esetdokumentáció során alakult ki.
+
+Az esetek megmutatják, miért számít az evidencia típusa. A CASE-002-ben izolált negatív kontroll kellett, mert egy összetett tesztben a módosított lokális fájl elfedhette a hiányzó upstream munkafakönyvtár-ellenőrzést. A CASE-003-ban a sandbox transporthibáját elkülönítették a távoli repository állapotától, ezért a collectort nem módosították pusztán azért, mert egy megfigyelési csatorna hibázott. Később a rollout időbélyegei a sikeres befejezés ellenére eljárási eltérést mutattak. Újabb review az eredeti CI-naplókkal korrigálta a korábbi tesztösszesítést.
+
+E példák szerint a műszaki eseményekről alkotott állításokat is korrigálni kellhet. Nem bizonyítják, hogy a munkafolyamat kevesebb hibát okozott, vagy hogy az ügynökök közötti review jobb az önreview-nál vagy az emberi review-nál.
+
+### 5.5 Későbbi, öt szálat érintő munkacsomag: külön, nem preregisztrált megfigyelés
+
+A három eset után egy beszélgetésben irányított munkacsomag párhuzamosan vitte előre az öt meglévő kutatási szálat. Ez nem negyedik CASE, nem kapott külön előzetes regisztrációt, és nem kezeljük kontrollált összehasonlításként. Forrásindexelt eseményrekordja megőrzi a sikeres karakterizációkat, blokkolt munkát, sikertelen próbálkozásokat és attribúciós korlátokat ([CIR-RESEARCH-OBS-001](https://github.com/CentralInfraResearch/agentic-engineering/blob/b01d661e5ca2517b8e30b838df33b32a38d407b1/experiments/evidence/CIR-RESEARCH-OBS-001.md)).
+
+A CIR-02-ben egy második forrásaudit öt új, forrással alátámasztott különbségjelöltet adott, és a hét korábbival együtt adjudikálta a listát. Az auditot egyetlen kódoló végezte, nem vakon; a jelöltlista nem befagyasztott nevező, CIC-leképezés vagy mérés nem történt.
+
+A CIR-03 forrásreview-ja szerint a Forms materializálja az eredet-metaadatot, míg a rögzített L2-híd csak értékeket továbbít, az Engine-adapter pedig Authored eredetűként rekonstruálja a bemeneteket. Az értékalapú és eredetérzékeny összehasonlítást az upstream útvonal és a forrásban definiált eredetérzékeny oracle hiánya blokkolta. Helyettesítő szemantikát nem vezettek be.
+
+A CIR-04-ben rögzített forráson futtatható kontrollok három szerializációs/gyökéregyezési hipotézist karakterizáltak. A tesztelt függvényszintű egyezéseket támasztják alá, nem az elfogadott objektumok elérhetőségét, fogyasztói jelentést vagy biztonsági következményt.
+
+A CIR-01-ben egy korlátozott, szintetikus pozitív/negatív kontroll ment át CI-ben. A bájtszinten ellenőrzött statikus lezárás és a teszt által megadott, zárt világot feltételező nyugta változatlan gyermekre REUSE, importált forrásváltozás után RERUN döntést adott, majd a gyermekteszt az elvártnak megfelelően megbukott. A teszt ellenőrzi az importált modul forrásútvonalát és kikapcsolja a Python bytecode-cache-t. Egy kontrollált utánvizsgálat megmutatta, hogy a gyors, azonos méretű forráscsere cache mellett korábban átengedte a gyermektesztet. A korábbi próbálkozásokat megőrizték a CI-előzmények: első bukás ([49169516022 futás](https://github.com/CentralInfraResearch/merkle-ci/actions/runs/49169516022)), szintaktikai hiba ([49169971112](https://github.com/CentralInfraResearch/merkle-ci/actions/runs/49169971112)), váratlanul sikeres gyermekteszt függőségváltozás után ([49170176096](https://github.com/CentralInfraResearch/merkle-ci/actions/runs/49170176096)), továbbá korábbi szintaxis- és collector-vizsgálatok ([49168954054](https://github.com/CentralInfraResearch/merkle-ci/actions/runs/49168954054), [49169187024](https://github.com/CentralInfraResearch/merkle-ci/actions/runs/49169187024), [49169385473](https://github.com/CentralInfraResearch/merkle-ci/actions/runs/49169385473)). A végső korlátozott eredmény nem bizonyítja a futásidejű függőségi evidencia teljességét vagy hitelességét. A valódi OS-tracer lefedettsége hiányos, ezért előrejelzésre nem jogosult; a Click-mérés továbbra is HOLD.
+
+A CIR-05 eseményrekordja elkülöníti a platformrekordokat a résztvevői állításoktól, és a korábbi HTTP 403 hozzáférési eseményt a későbbi artifactletöltési HTTP 401-től. A tulajdonos azt közölte, hogy a korábbi, széles jogosultságú tokent nem vonja vissza; ez nem szolgáltatói oldali evidencia. A token provider állapota, a rotáció és a tényleges kitettség UNKNOWN. Az öt munkaszál feladatai és evidenciái eltértek, ezért eseményszámaik nem hasonlíthatók össze ügynökteljesítményként.
+
+## 6. Diszkusszió
+
+A legerősebb alátámasztott következtetés leíró: három mérnöki megfigyelésben a verziózott feladat- és elfogadási artifactok, repository-változások, CI-futások, review-k, korrekciók és külön tulajdonosi döntések ellenőrizhető eseménysort alkottak. A rekord megőrzi a bizonytalanságot és sikertelen eseményeket, köztük eljárási eltéréseket és összefoglalók későbbi javítását.
+
+Ez nem bizonyítja, hogy a külső rögzítés vagy a keresztreview okozta a megfigyelt korrekciókat. A résztvevők közös háttérismerettel rendelkeztek, a feladatok nem voltak párosítva, és a review-erőfeszítés, valamint az evidencia elérhetősége eltért. Egy későbbi reviewer a vizsgálati hatókör vagy célzott kontroll miatt találhatott hibát, nem feltétlenül az ügynökök általános képességkülönbsége miatt. Az öt szál kutatásspecifikus mérnöki és forráselemzési példákat ad, de nem bővíti a három esetből álló tervet, és nem ad összehasonlító feltételt.
+
+A repository- és CI-evidencia javítja a kiválasztott műszaki események visszakövethetőségét, de nem dönti el az attribúciót, oksági hozzájárulást vagy a megfigyelések teljességét. Egy transporthiba miatti UNKNOWN nem értelmezhető a távoli rendszer negatív megfigyeléseként; a sikeres tesztkészlet nem bizonyítja a kutatás teljességét; a digest pedig nem bizonyít szerzőséget vagy emberi elfogadást.
+
+## 7. Korlátok
+
+Ez kis léptékű, három nem független esetet tartalmazó megfigyeléses tanulmány. Nincs párosított A/B/C összehasonlítás, vak kiosztás, visszatartott feladathalmaz, független reprodukció vagy összehasonlítható idő-, token- és költségadat. A CASE-001 retrospektív; a CASE-002 és CASE-003 prospektíven regisztrált, de a későbbi kutatási munkát nem szabad visszamenőleg preregisztráltnak minősíteni. A mérés tudata módosíthatta a későbbi B ciklusokat. A résztvevők ismerték a CIC fogalmi hátterét, és egymás munkájára építettek; a megfigyelések nem bizonyítják a független újrafelfedezést.
+
+A mutációs eredmények célzott, nem visszatartott készletekre vonatkoznak. Az öt repositoryban végzett CASE-002 rollout közös implementációt és teszteket használt. A CASE-003 szerveroldali elutasító viselkedését nem demonstrálták közvetlenül, a CI-ütemezési eltérés oka ismeretlen. Egyes szerepattribúciók és interakciós részletek résztvevői rekordokra támaszkodnak. A későbbi öt szál beszélgetésben irányított és nem preregisztrált; a CIR-02 nevezője nincs befagyasztva, a CIR-03 eredetérzékeny útvonala blokkolt, a CIR-04 kontrolljai karakterizációk és nem biztonsági hatásvizsgálatok, a CIR-01 pozitív REUSE eredménye szintetikus, zárt világot feltételező nyugtára épül. A valódi tracer lefedettsége továbbra is hiányos. A token provider állapota UNKNOWN.
+
+A szakirodalmi rész szelektív, nem szisztematikus áttekintés. A tanulmány nem szolgáltat megerősítő evidenciát a CIR-05-C001 állításhoz.
+
+## 8. Következtetés
+
+Három természetes módon kialakult mérnöki eset repositoryhoz kapcsolt megfigyeléseket ad a külső feladat- és kritériumrögzítésről, review-ról, korrekcióról, validációról és külön tulajdonosi döntésekről. Azt mutatják, hogy az eseménysor ellenőrizhetővé tehető a sikertelen próbálkozások, ismeretlenek és attribúciós korlátok megőrzése mellett. Oksági előnyt, összehasonlító ügynökteljesítményt vagy általánosíthatóságot nem igazolnak.
+
+A CIR-05-C001 státusza proposed. Megerősítő eredmény nincs. Egy jövőbeli vizsgálatnak előre definiált jogosultfeladat-beválasztásra, a sikertelen és kizárt esetek megőrzésére, összehasonlítható erőfeszítés- és költségadatokra, valamint az eredmények megismerése előtt rögzített kimenetekre lenne szüksége. A/B/C összevetéshez párosított feladatok, modellek, információhozzáférés, keretek és kiosztási szabályok is kellenének.
+
+## Hivatkozások
+
+- [CASE-001 forrásrekord és repository-előzmény](https://github.com/CentralInfraResearch/agentic-engineering/tree/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations).
+- [CASE-002 prospektív megfigyelés a review-zott commitnál](https://github.com/CentralInfraResearch/agentic-engineering/blob/2f5bb057688ddf72a8d705820980c03d086c0119/experiments/observations/CIR-05-CASE-002.md).
+- [CASE-003 merge-elt dokumentáció](https://github.com/CentralInfraResearch/agentic-engineering/blob/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations/CIR-05-CASE-003.md).
+- [CIR-RESEARCH-OBS-001 forrásindexelt eseményrekord](https://github.com/CentralInfraResearch/agentic-engineering/blob/b01d661e5ca2517b8e30b838df33b32a38d407b1/experiments/evidence/CIR-RESEARCH-OBS-001.md).
+- [METR randomizált vizsgálat](https://arxiv.org/abs/2507.09089).
+- [METR 2026. februári módszertani frissítés](https://metr.org/blog/2026-02-24-uplift-update/).
+- Hamza, Siemon és Awan (2026), [ESEM 2026 fejlesztői viselkedésvizsgálat](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67).
+- [CodeAgent, EMNLP 2024](https://aclanthology.org/2024.emnlp-main.632/).
