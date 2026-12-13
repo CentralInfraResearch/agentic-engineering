@@ -51,3 +51,22 @@ The three CIR-05 cases are repository-backed engineering observations, not a con
 Recent empirical work studies different units and outcomes. The [METR randomized trial preprint](https://arxiv.org/abs/2507.09089) studies experienced open-source developers completing repository tasks with and without early-2025 AI tools; its task-level productivity design differs from these process-level, cross-agent correction observations. The [ESEM 2026 longitudinal study](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67) analyzes developer behavior before and after coding-agent adoption across repositories. It offers a useful comparison for behavioral measures, but does not make the present three cases causal evidence.
 
 This is a starting map, not a systematic literature review. A full comparison should record study design, participant and task populations, agent autonomy, review/verification mechanisms, outcome measures, and threats to validity before drawing any relation to CIR-05-C001.
+
+
+## v0.3 — Cross-case mechanism analysis
+
+### Repeated process structure, different correction targets
+
+Across the three registered engineering cases, work was externalized into versioned tasks and acceptance criteria, implemented in a repository branch, checked by automated controls and a second reviewer, and left for a separate owner decision. That common process did not make the technical problems equivalent. CASE-001 concerned test adequacy for an integrity validator; CASE-002 concerned byte-pinned dependency provenance and two targeted controls; CASE-003 included a governance model correction prompted by live platform responses, plus evidence, observation-channel, rollout-order, and documentation corrections. The case records and linked PR/CI revisions preserve these as distinct event sequences rather than one aggregate success score.
+
+The observed mechanisms can be stated as a sequence:
+
+`claim/specification → implementation → evidence → review → correction → revalidation → owner decision`.
+
+The sequence is procedural, not automatically causal. In these cases, the reviewer could identify a gap, but evidence still had to establish whether it was a code defect, an absent test, an unavailable observation, or a documentation error. For example, an UNKNOWN caused by sandbox transport was not evidence that the remote repository lacked a ruleset; a successful CI result did not establish the completeness of a research claim; and a signed/digested archive did not establish who had authored or accepted its contents.
+
+### What the observations support—and what they do not
+
+The three cases show that the workflow can preserve attribution boundaries and correction history across source changes, CI runs, and owner decisions. They also show that later review can find errors in earlier summaries, including a test-count claim that was challenged and then checked against the original job logs. This supports a descriptive statement about traceability in these cases. It does not show that the process caused fewer defects, that cross-agent review is superior to single-agent review, or that the pattern generalizes to other teams or tasks.
+
+The cases were not randomized, task-equivalent, blinded, or controlled. Participants knew the research context, tasks differed in size and technical content, and some measures were reconstructed after the event. The number of findings is not a quality ranking: discovery depends on the review scope, available evidence, and the kinds of faults deliberately examined. Future comparative work would need prospectively defined outcomes and consistent denominators; the present manuscript reports observations only. CIR-05-C001 remains proposed.
