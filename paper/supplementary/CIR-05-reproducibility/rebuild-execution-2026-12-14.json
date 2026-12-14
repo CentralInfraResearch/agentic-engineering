@@ -1,0 +1,65 @@
+{
+  "schema": "cir05-census-execution-record/v1",
+  "topic": "CIR-05",
+  "record_kind": "historical_local_data_processing_execution",
+  "run": {
+    "recorded_time_utc": "2026-12-14T18:43Z",
+    "time_precision": "minute",
+    "evidence_basis": "theads/2026-12-14_session-research-publication-closure-003.md, section 'CIR-05 census rebuild and current-draft review'",
+    "run_id": null,
+    "ci_run": false,
+    "command": "python3 rebuild_census.py",
+    "working_directory": "/tmp/cir05-publication-repro-check (historical local path)",
+    "operating_system": "UNKNOWN",
+    "python_version": "UNKNOWN",
+    "pyyaml_version": "UNKNOWN",
+    "script_raw_sha256": "a086d19385597cd253b6b4cca0581cbb63cd1ff1fc210116981dd07aca10e94f",
+    "script_ref": {
+      "repository": "CentralInfraResearch/agentic-engineering",
+      "pull_request": 11,
+      "head": "e798a61f95a1bc911286776db493c4e712ba91fa",
+      "path": "paper/supplementary/CIR-05-reproducibility/rebuild_census.py",
+      "git_blob_sha": "ef63499146016635e2dd36ffd2ef66a85ad9c484"
+    }
+  },
+  "source": {
+    "repository": "CentralInfraCore/cic-factory",
+    "commit": "4c0f4763c92ec74353e8eaa75cf6883f7b2b6946",
+    "path": "jobs/index.yaml",
+    "git_blob_sha": "f0dc73753355a6ddf64af0be862d43cc0c4ace10",
+    "raw_sha256": "9765eb5e6a2747acaff13f08b13329f05d4f60bef1b9b968a1cd3890a940bd19"
+  },
+  "output": {
+    "path": "paper/supplementary/CIR-05-reproducibility/rebuild-output-2026-12-14.json",
+    "raw_sha256": "78dff06bacef52387876c93c212670470b9d3b1c16ad569b46bcef36f05f2326",
+    "expected_census_path": "paper/supplementary/CIR-05-reproducibility/index-census.json",
+    "expected_census_git_blob_sha": "bded865495065b361057829e50fdf237fd289268",
+    "expected_census_raw_sha256": "3b6be5521675363da3491fa0484e2b93bd995182434fa54ed03d35bc2ca98558",
+    "comparison": {
+      "parsed_json_equal": true,
+      "raw_bytes_equal": false,
+      "reported_difference": "JSON key ordering"
+    }
+  },
+  "result": {
+    "unit": "indexed job record",
+    "n": 84,
+    "status": {
+      "done": 46,
+      "pending": 34,
+      "error": 4
+    },
+    "parent_linked": 40,
+    "cost_sum_record_values": "134.3395561999999992",
+    "declared_rounded_total": "134.3396"
+  },
+  "boundary": {
+    "historical_execution_reported": true,
+    "current_manuscript_revision": "v0.15",
+    "rerun_for_current_manuscript_revision": false,
+    "independent_reproduction": false,
+    "factory_job_executed": false,
+    "scientific_experiment": false,
+    "unverified_environment_details": "UNKNOWN"
+  }
+}
