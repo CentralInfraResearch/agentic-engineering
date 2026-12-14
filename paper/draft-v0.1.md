@@ -1,6 +1,6 @@
 # Evidence-Gated Agentic Engineering: Three Observational Cases
 
-**Working manuscript v0.13 · 2026-12-14**  
+**Working manuscript v0.14 · 2026-12-14**  
 **Claim:** CIR-05-C001 — proposed  
 **Study design:** Three engineering observations; not a controlled comparison  
 **Status:** Draft; not peer reviewed
@@ -36,6 +36,14 @@ The ESEM 2026 longitudinal study covers 669 developers across 103 repositories, 
 [CodeAgent](https://aclanthology.org/2024.emnlp-main.632/) evaluates an automated multi-agent code-review system on tasks including change/message inconsistency, vulnerability introduction, style adherence, and revision suggestions. CIR-05 instead records human-directed engineering cycles in which AI roles alternate across specification, implementation, review, and correction, with CI and owner gates.
 
 These works are relevant context, but their units, interventions, and outcomes differ. This paper does not claim that the CIR workflow is superior to the approaches studied in those publications.
+
+### Organizational memory and agent-context studies limit broad claims
+
+Externalized organizational knowledge is a mature research area. Walsh and Ungson model organizational memory as information retained from an organization’s history and retrieved for present decisions, with storage locations and acquisition, retention, and retrieval processes (1991, [DOI 10.5465/AMR.1991.4278992](https://doi.org/10.5465/AMR.1991.4278992)). Nevo and Wand connect organizational memory information systems to transactive memory, emphasizing directories that help members locate distributed knowledge (2005, [DOI 10.1016/j.dss.2004.03.002](https://doi.org/10.1016/j.dss.2004.03.002)). The ScienceDirect record and abstract were accessible, but the complete article text was not retrieved in this review. These works rule out novelty claims for externalized organizational memory alone.
+
+Recent coding-agent evidence is mixed and task-dependent. METR’s randomized controlled study of experienced open-source developers on familiar repositories reported that early-2025 AI tools increased task completion time in that setting; the result does not directly test Factory’s acceptance/evidence lifecycle (Becker et al., 2025, [arXiv:2507.09089](https://arxiv.org/abs/2507.09089)). The AGENTS.md evaluation studies repository-level instruction files and reports little improvement in task success, despite changes in exploration and testing behavior (Gloaguen et al., 2026, [arXiv:2602.11988](https://arxiv.org/abs/2602.11988)). This is a direct counterexample to the simple proposition that adding persistent repository context necessarily improves agent outcomes.
+
+The ESEM 2026 observational study analyzes 669 developers across 103 repositories and 11 metrics, with 228 control repositories; it reports no evidence of reduced productive effort in its setting and changes in documentation/testing activity (Hamza et al., 2026, [DOI 10.4230/LIPIcs.ESEM.2026.67](https://doi.org/10.4230/LIPIcs.ESEM.2026.67)). Its population and outcomes differ from a hand-curated engineering-process case series. The bounded CIR-05 question is therefore descriptive: how task state, acceptance conditions, review decisions, and evidence are externalized and carried across executor changes. The 84-record reconstruction does not establish population completeness, causal effect, productivity, or superiority over simpler instructions; its selection and missing effort fields remain material limitations.
 
 ## 3. Method and design
 
@@ -158,3 +166,11 @@ The package should include the pinned task index, schema/specification, parent-c
 - [METR February 2026 methods update](https://metr.org/blog/2026-02-24-uplift-update/).
 - Hamza, Siemon & Awan (2026), [ESEM 2026 developer behavior study](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67).
 - [CodeAgent, EMNLP 2024](https://aclanthology.org/2024.emnlp-main.632/).
+
+### Additional literature reviewed
+
+- Walsh, J. P., & Ungson, G. R. (1991). Organizational Memory. *Academy of Management Review*, 16(1), 57–91. https://doi.org/10.5465/AMR.1991.4278992.
+- Nevo, D., & Wand, Y. (2005). Organizational memory information systems: a transactive memory approach. *Decision Support Systems*, 39(4), 549–562. https://doi.org/10.1016/j.dss.2004.03.002.
+- Becker, J., Rush, N., Barnes, B., & Rein, D. (2025). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv:2507.09089. https://arxiv.org/abs/2507.09089.
+- Gloaguen, S., et al. (2026). Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents? arXiv:2602.11988. https://arxiv.org/abs/2602.11988.
+- Hamza, M., Siemon, D., & Awan, W. N. (2026). Does Working with AI Agents Change How Developers Code, Test, and Review? *ESEM 2026*, LIPIcs 394, Article 67. https://doi.org/10.4230/LIPIcs.ESEM.2026.67.
