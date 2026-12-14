@@ -1,6 +1,6 @@
 # Evidence-Gated Agentic Engineering: Three Observational Cases
 
-**Working manuscript v0.13 · 2026-12-14**  
+**Working manuscript v0.15 · 2026-12-14**  
 **Claim:** CIR-05-C001 — proposed  
 **Study design:** Three engineering observations; not a controlled comparison  
 **Status:** Draft; not peer reviewed
@@ -36,6 +36,21 @@ The ESEM 2026 longitudinal study covers 669 developers across 103 repositories, 
 [CodeAgent](https://aclanthology.org/2024.emnlp-main.632/) evaluates an automated multi-agent code-review system on tasks including change/message inconsistency, vulnerability introduction, style adherence, and revision suggestions. CIR-05 instead records human-directed engineering cycles in which AI roles alternate across specification, implementation, review, and correction, with CI and owner gates.
 
 These works are relevant context, but their units, interventions, and outcomes differ. This paper does not claim that the CIR workflow is superior to the approaches studied in those publications.
+
+### Organizational memory and agent-context studies limit broad claims
+
+Externalized organizational knowledge is a mature research area. Walsh and Ungson model organizational memory as information retained from an organization’s history and retrieved for present decisions, with storage locations and acquisition, retention, and retrieval processes (1991, [DOI 10.5465/AMR.1991.4278992](https://doi.org/10.5465/AMR.1991.4278992)). Nevo and Wand connect organizational memory information systems to transactive memory, emphasizing directories that help members locate distributed knowledge (2005, [DOI 10.1016/j.dss.2004.03.002](https://doi.org/10.1016/j.dss.2004.03.002)). The ScienceDirect record and abstract were accessible, but the complete article text was not retrieved in this review. These works rule out novelty claims for externalized organizational memory alone.
+
+Recent coding-agent evidence is mixed and task-dependent. METR’s randomized controlled study of experienced open-source developers on familiar repositories reported that early-2025 AI tools increased task completion time in that setting; the result does not directly test Factory’s acceptance/evidence lifecycle (Becker et al., 2025, [arXiv:2507.09089](https://arxiv.org/abs/2507.09089)). The AGENTS.md evaluation studies repository-level instruction files and reports little improvement in task success, despite changes in exploration and testing behavior (Gloaguen et al., 2026, [arXiv:2602.11988](https://arxiv.org/abs/2602.11988)). This is a direct counterexample to the simple proposition that adding persistent repository context necessarily improves agent outcomes.
+
+The ESEM 2026 observational study analyzes 669 developers across 103 repositories and 11 metrics, with 228 control repositories; it reports no evidence of reduced productive effort in its setting and changes in documentation/testing activity (Hamza et al., 2026, [DOI 10.4230/LIPIcs.ESEM.2026.67](https://doi.org/10.4230/LIPIcs.ESEM.2026.67)). Its population and outcomes differ from a hand-curated engineering-process case series. The bounded CIR-05 question is therefore descriptive: how task state, acceptance conditions, review decisions, and evidence are externalized and carried across executor changes. The 84-record reconstruction does not establish population completeness, causal effect, productivity, or superiority over simpler instructions; its selection and missing effort fields remain material limitations.
+
+
+### Gap-closure finding: persistent agent memory and methodological harnesses already have close competitors
+
+Two recent preprints materially narrow the candidate contribution. Díaz, Pérez, and Gil-Borrás propose an eight-mechanism methodological harness that explicitly includes persistent shared knowledge, executable and normative specifications, structured consultation, evidence-based acceptance, and graduated autonomy. Their repository-mining study analyzes 5,435 of 116,211 AIDev repositories and reports that at least one mechanism appears in a reweighted 21.7% of the population (65.3% in the most visible stratum), while multi-mechanism configurations are rare; crucially, the study does not measure whether the harness improves outcomes (arXiv:2609.32014, §§2–6, [full preprint](https://arxiv.org/abs/2609.32014)). This is a close conceptual competitor and makes a broad “first evidence-gated agentic engineering harness” claim untenable, while its observational adoption question differs from the present case study.
+
+Zhang et al.'s MemoSync is a closer empirical counterexample to claims that co-managed persistent memory cannot affect coding outcomes. In a between-subject study of 132 participants across two related full-stack projects and four sessions, MemoSync yielded higher task scores than automatic-memory and static-file baselines; a one-week deployment involved nine developers (arXiv:2611.24165, §§4–8, [full preprint](https://arxiv.org/abs/2611.24165)). The authors note that the projects shared a technology stack, so harmful transfer across dissimilar projects remains untested, and the complete system comparison does not isolate individual mechanisms. MemoSync evaluates memory co-management and task performance, not the linked lifecycle of task state, acceptance criteria, review decisions, CI evidence, and owner acceptance across executor changes. The remaining CIR-05 contribution must therefore be descriptive and bounded to that lifecycle in the reconstructed cases; no comparative efficacy, productivity, or novelty claim is supported without a controlled prospective study. Both sources are arXiv preprints in the versions reviewed, not treated here as peer-reviewed findings.
 
 ## 3. Method and design
 
@@ -135,7 +150,7 @@ CIR-05-C001 remains proposed. No confirmatory result is available. A future stud
 
 ## Reproducibility
 
-The included package contains the aggregate census and reconstruction script, but not a second copy of the source YAML. For a rebuild, retrieve `jobs/index.yaml` from the exact pinned upstream commit, place it beside the script as `jobs-index.yaml`, and run the documented command. The script has not been executed as part of this manuscript revision.
+The included package contains the aggregate census and reconstruction script, but not a second copy of the source YAML. A prior local execution, recorded on 2026-12-14 at 18:43 UTC, fetched the script from the CIR-05 PR #11 branch at HEAD `e798a61f95a1bc911286776db493c4e712ba91fa` and ran `python3 rebuild_census.py` against the pinned source bytes. The local script SHA-256 was `a086d19385597cd253b6b4cca0581cbb63cd1ff1fc210116981dd07aca10e94f`; the source commit, Git blob, and raw SHA-256 are recorded below. The run reported a successful Git-blob check and an 84-record output semantically equal as parsed JSON to the included census; the raw JSON bytes differ in key ordering. The generated output and a machine-readable execution record are preserved in `paper/supplementary/CIR-05-reproducibility/`. This was a local historical execution, not a CI run or independent reproduction; Python/PyYAML versions and further environment details are UNKNOWN. The current v0.15 manuscript update did not rerun the script. It does not execute Factory jobs or replay historical work.
 
 The task-population description is pinned to `CentralInfraCore/cic-factory@4c0f4763c92ec74353e8eaa75cf6883f7b2b6946:jobs/index.yaml` (generated 2026-12-03 21:55:13 UTC; Git blob `f0dc73753355a6ddf64af0be862d43cc0c4ace10`; raw SHA-256 `9765eb5e6a2747acaff13f08b13329f05d4f60bef1b9b968a1cd3890a940bd19`) and the corresponding factory-core specification at `6edef71`. The index contains 84 job records: 44 without a parent and 40 child/follow-up records. Its recorded states are 46 done, four error, and 34 pending at the snapshot time. Parent links resolve within the indexed population.
 
@@ -158,3 +173,14 @@ The package should include the pinned task index, schema/specification, parent-c
 - [METR February 2026 methods update](https://metr.org/blog/2026-02-24-uplift-update/).
 - Hamza, Siemon & Awan (2026), [ESEM 2026 developer behavior study](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67).
 - [CodeAgent, EMNLP 2024](https://aclanthology.org/2024.emnlp-main.632/).
+
+### Additional literature reviewed
+
+- Walsh, J. P., & Ungson, G. R. (1991). Organizational Memory. *Academy of Management Review*, 16(1), 57–91. https://doi.org/10.5465/AMR.1991.4278992.
+- Nevo, D., & Wand, Y. (2005). Organizational memory information systems: a transactive memory approach. *Decision Support Systems*, 39(4), 549–562. https://doi.org/10.1016/j.dss.2004.03.002.
+- Becker, J., Rush, N., Barnes, B., & Rein, D. (2025). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv:2507.09089. https://arxiv.org/abs/2507.09089.
+- Gloaguen, S., et al. (2026). Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents? arXiv:2602.11988. https://arxiv.org/abs/2602.11988.
+- Hamza, M., Siemon, D., & Awan, W. N. (2026). Does Working with AI Agents Change How Developers Code, Test, and Review? *ESEM 2026*, LIPIcs 394, Article 67. https://doi.org/10.4230/LIPIcs.ESEM.2026.67.
+- Díaz, J., Pérez, J., & Gil-Borrás, S. (2026). Methodological Harness in Agentic Software Engineering: An Empirical Study on Mining Software Repositories. arXiv:2609.32014. https://arxiv.org/abs/2609.32014.
+- Zhang, B., Li, J., Luo, C., Tang, Y., Zhang, W., Piao, S., Liu, D., Ma, S., & Ma, X. (2026). MemoSync: Co-Managing Developer-Agent Metamemory Across Contexts. arXiv:2611.24165. https://arxiv.org/abs/2611.24165.
+

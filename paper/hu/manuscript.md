@@ -1,6 +1,6 @@
 # Evidenciakapuval szabályozott agentikus mérnöki munka: három megfigyeléses eset
 
-**Munkakézirat v0.13 · 2026-12-14**  
+**Munkakézirat v0.15 · 2026-12-14**  
 **Állítás:** CIR-05-C001 — proposed  
 **Vizsgálati terv:** három mérnöki megfigyelés; nem kontrollált összehasonlítás  
 **Státusz:** draft; szakmai lektorálás még nem történt
@@ -36,6 +36,21 @@ Az ESEM 2026 longitudinális tanulmánya 103 repository 669 fejlesztőjét köve
 A [CodeAgent](https://aclanthology.org/2024.emnlp-main.632/) automatizált, többügynökös kódreview-rendszert értékel olyan feladatokon, mint a változás és üzenet ellentmondása, sebezhetőség-bevezetés, stílus és javítási javaslat. A CIR-05 ezzel szemben ember által irányított mérnöki ciklusokat rögzít, amelyekben az AI-szerepek specifikáció, implementáció, review és korrekció között váltanak, CI- és tulajdonosi kapukkal.
 
 Ezek releváns kontextust adnak, de egységük, beavatkozásuk és kimenetük eltér. A tanulmány nem állítja, hogy a CIR-munkafolyamat jobb lenne az említett megközelítéseknél.
+
+### A szervezeti memória és az ügynökkontextus-vizsgálatok szűkítik a tág állításokat
+
+A szervezeti tudás külső megőrzése régi kutatási terület. Walsh és Ungson a szervezeti memóriát a szervezet múltjából megőrzött, jelenlegi döntésekhez visszakereshető információként modellezi, tárolási helyekkel, valamint megszerzési, megőrzési és visszakeresési folyamatokkal (1991, [DOI 10.5465/AMR.1991.4278992](https://doi.org/10.5465/AMR.1991.4278992)). Nevo és Wand a szervezeti memória információs rendszereit a transzaktív memóriával kapcsolja össze; kiemelik azokat a címtárakat, amelyek segítenek a tagoknak megtalálni a megosztott tudást (2005, [DOI 10.1016/j.dss.2004.03.002](https://doi.org/10.1016/j.dss.2004.03.002)). A ScienceDirect rekordja és absztraktja hozzáférhető volt, a teljes cikket azonban ebben az áttekintésben nem sikerült visszanyerni. Ezek a munkák kizárják a külső szervezeti memória önmagában vett újdonságát.
+
+A kódoló ügynökökről szóló újabb empirikus eredmények vegyesek és feladatfüggők. A METR tapasztalt nyílt forráskódú fejlesztőkön, ismerős repositorykban végzett randomizált vizsgálata szerint a 2025 eleji AI-eszközök az adott környezetben növelték a feladat-befejezési időt; ez nem teszteli közvetlenül a Factory elfogadási- és evidencia-életciklusát (Becker és mtsai, 2025, [arXiv:2507.09089](https://arxiv.org/abs/2507.09089)). Az AGENTS.md-vizsgálat repositoryszintű utasításfájlokat elemez, és kevés javulást talál a feladat sikerében, miközben változik a feltárás és tesztelés módja (Gloaguen és mtsai, 2026, [arXiv:2602.11988](https://arxiv.org/abs/2602.11988)). Ez közvetlen ellenpélda arra az egyszerű állításra, hogy a tartós repositorykontextus hozzáadása szükségképpen javítja az ügynökök eredményeit.
+
+Az ESEM 2026 megfigyeléses vizsgálata 103 repository 669 fejlesztőjét, 11 metrikát és 228 kontrollrepositoryt elemzi; a vizsgált környezetben nem talált produktív erőfeszítés-csökkenésre utaló bizonyítékot, és változásokat figyelt meg a dokumentációs/tesztelési aktivitásban (Hamza és mtsai, 2026, [DOI 10.4230/LIPIcs.ESEM.2026.67](https://doi.org/10.4230/LIPIcs.ESEM.2026.67)). Populációja és kimenetei eltérnek a gondosan kiválasztott mérnöki esetsorozattól. A CIR-05 szűk kérdése ezért leíró: hogyan kerül külső formába, és hogyan marad összekapcsolva a feladatállapot, az elfogadási feltétel, a review-döntés és az evidencia a végrehajtó váltásakor. A 84 rekordos rekonstrukció nem bizonyítja a populáció teljességét, oksági hatást, termelékenységet vagy az egyszerűbb utasításokkal szembeni fölényt; a szelekció és a hiányos ráfordítási mezők lényeges korlátok.
+
+
+### Gap-closure megállapítás: a tartós ügynökmemóriának és a módszertani keretnek már vannak közeli versenytársai
+
+Két új preprint érdemben szűkíti a lehetséges hozzájárulást. Díaz, Pérez és Gil-Borrás nyolcelemű agentikus mérnöki módszertani keretet javasol, amely kifejezetten tartalmaz tartós közös tudást, végrehajtható és normatív specifikációkat, strukturált konzultációt, evidenciaalapú elfogadást és fokozatos autonómiát. Repository-bányászati vizsgálatuk az AIDev 116 211 repositoryjából 5 435-öt elemez; legalább egy mechanizmust a súlyozott populáció 21,7%-ában (a legláthatóbb rétegben 65,3%-ban) találnak, míg a többmechanizmusos összeállítás ritka. A vizsgálat döntő korlátja, hogy nem méri, javítja-e a keret a kimeneteket (arXiv:2609.32014, 2–6. §, [teljes preprint](https://arxiv.org/abs/2609.32014)). Ez közeli fogalmi versenytárs, így „az első evidencia-kapuval szabályozott agentikus mérnöki keret” állítás nem tartható; az ő megfigyeléses elterjedtségi kérdésük viszont eltér ettől az esettanulmánytól.
+
+Zhang és munkatársai MemoSync rendszere közvetlen empirikus ellenpélda arra, hogy a közösen kezelt tartós memória ne befolyásolhatná a kódolási eredményeket. 132 résztvevővel, két hasonló full-stack projekten és négy munkamenetben végzett csoportközi vizsgálatukban a MemoSync magasabb feladatszámot ért el az automatikus memória és a statikus fájl alapú kontrollnál; az egyhetes terepi bevezetésben kilenc fejlesztő vett részt (arXiv:2611.24165, 4–8. §, [teljes preprint](https://arxiv.org/abs/2611.24165)). A szerzők jelzik, hogy a projektek technológiai környezete hasonló volt, ezért a nagyon eltérő projektek közötti káros tudásátvitel még vizsgálatlan; a teljes rendszer összevetése az egyes mechanizmusok hatását sem különíti el. A MemoSync memória-együttkezelést és feladatteljesítményt mér, nem a feladatállapot, elfogadási kritérium, review-döntés, CI-evidencia és tulajdonosi elfogadás összekapcsolt életciklusát végrehajtóváltásokon át. A CIR-05 fennmaradó hozzájárulása ezért az újraépített esetek e konkrét életciklusának leírására korlátozandó; prospektív kontrollált vizsgálat nélkül nincs alap hatékonysági, termelékenységi vagy újdonsági állításhoz. Mindkét forrás az itt ellenőrzött változatban arXiv-preprint, nem lektorált eredményként kezeljük.
 
 ## 3. Módszer és vizsgálati terv
 
@@ -137,7 +152,7 @@ A CIR-05-C001 státusza proposed. Megerősítő eredmény nincs. Egy jövőbeli 
 
 ## Reprodukálhatóság
 
-A csomag az összesített cenzust és az újraépítő scriptet tartalmazza, a forrás-YAML másolatát nem. Újraépítéshez a pontosan rögzített upstream commitból kell letölteni a `jobs/index.yaml` fájlt, a script mellé `jobs-index.yaml` néven elhelyezni, majd a dokumentált parancsot futtatni. A scriptet ennek a kéziratverziónak az elkészítésekor nem futtattuk.
+A csomag az összesített cenzust és az újraépítő scriptet tartalmazza, a forrás-YAML másolatát nem. Egy korábbi, helyi futtatást 2026-12-14-én 18:43 UTC-kor rögzítettünk: a scriptet a CIR-05 #11 PR-ág `e798a61f95a1bc911286776db493c4e712ba91fa` HEAD-jéről töltöttük le, majd a rögzített forrásbájtokon futtattuk a `python3 rebuild_census.py` parancsot. A helyi script SHA-256-a `a086d19385597cd253b6b4cca0581cbb63cd1ff1fc210116981dd07aca10e94f` volt; a forrás commitja, Git-blobja és nyers SHA-256-a alább szerepel. A futás sikeres Git-blob-ellenőrzést és olyan 84 rekordos kimenetet jelentett, amely JSON-ként beolvasva megegyezett a csomagban szereplő cenzussal; a nyers JSON-bájtok a kulcsok sorrendje miatt eltérnek. A generált kimenetet és a gépi futtatási rekordot a `paper/supplementary/CIR-05-reproducibility/` könyvtár őrzi. Ez korábbi helyi futtatás, nem CI-futás és nem független reprodukció; a Python/PyYAML-verzió és a további környezeti részletek UNKNOWN állapotúak. A jelenlegi, v0.15-ös kéziratmódosítás során a scriptet nem futtattuk újra. Factory-feladatot nem hajt végre, és történeti munkát sem játszik vissza.
 
 A feladatpopuláció leírása a `CentralInfraCore/cic-factory@4c0f4763c92ec74353e8eaa75cf6883f7b2b6946:jobs/index.yaml` forrásfájlhoz kötött (generálva: 2026-12-03 21:55:13 UTC; Git-blob: `f0dc73753355a6ddf64af0be862d43cc0c4ace10`; nyers SHA-256: `9765eb5e6a2747acaff13f08b13329f05d4f60bef1b9b968a1cd3890a940bd19`), valamint a kapcsolódó `6edef71` factory-core specifikációhoz. Az index 84 feladatbejegyzést tartalmaz: 44 parent nélküli és 40 child/follow-up rekordot. A snapshot időpontjában rögzített státuszok: 46 done, 4 error és 34 pending. A parent-hivatkozások az indexelt populáción belül feloldhatók.
 
@@ -159,3 +174,14 @@ A csomagnak tartalmaznia kell a rögzített feladatindexet, sémát/specifikáci
 - [METR 2026. februári módszertani frissítés](https://metr.org/blog/2026-02-24-uplift-update/).
 - Hamza, Siemon és Awan (2026), [ESEM 2026 fejlesztői viselkedésvizsgálat](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67).
 - [CodeAgent, EMNLP 2024](https://aclanthology.org/2024.emnlp-main.632/).
+
+### További feldolgozott szakirodalom
+
+- Walsh, J. P., & Ungson, G. R. (1991). Organizational Memory. *Academy of Management Review*, 16(1), 57–91. https://doi.org/10.5465/AMR.1991.4278992.
+- Nevo, D., & Wand, Y. (2005). Organizational memory information systems: a transactive memory approach. *Decision Support Systems*, 39(4), 549–562. https://doi.org/10.1016/j.dss.2004.03.002.
+- Becker, J., Rush, N., Barnes, B., & Rein, D. (2025). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv:2507.09089. https://arxiv.org/abs/2507.09089.
+- Gloaguen, S., et al. (2026). Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents? arXiv:2602.11988. https://arxiv.org/abs/2602.11988.
+- Hamza, M., Siemon, D., & Awan, W. N. (2026). Does Working with AI Agents Change How Developers Code, Test, and Review? *ESEM 2026*, LIPIcs 394, Article 67. https://doi.org/10.4230/LIPIcs.ESEM.2026.67.
+- Díaz, J., Pérez, J., & Gil-Borrás, S. (2026). Methodological Harness in Agentic Software Engineering: An Empirical Study on Mining Software Repositories. arXiv:2609.32014. https://arxiv.org/abs/2609.32014.
+- Zhang, B., Li, J., Luo, C., Tang, Y., Zhang, W., Piao, S., Liu, D., Ma, S., & Ma, X. (2026). MemoSync: Co-Managing Developer-Agent Metamemory Across Contexts. arXiv:2611.24165. https://arxiv.org/abs/2611.24165.
+
