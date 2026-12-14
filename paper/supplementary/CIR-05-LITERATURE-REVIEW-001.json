@@ -234,5 +234,6 @@
       "followed": "METR RCT, AGENTS.md controlled evaluation, and ESEM 2026 longitudinal analysis.",
       "relation": "counterevidence and adjacent agent-use outcomes; not assumed to be a direct citation edge"
     }
-  ]
+  ],
+  "deduplication_policy": "Deduplicate versions/records that refer to the same underlying study by DOI and work identity; an expanded journal version and conference version are one evidence family, not independent evidence. Distinct studies are not pooled solely because they share authors or topic."
 }
