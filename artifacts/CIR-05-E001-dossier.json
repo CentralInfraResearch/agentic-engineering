@@ -42,7 +42,7 @@
       "family": "C5-factory-job-history",
       "role": "distinguishes agent exit, job completion and output review; effort fields are optional",
       "raw_sha256": "UNKNOWN:not rehashed in this pass",
-      "relation": "partial"
+      "relation": "contextual"
     },
     {
       "id": "C5-FAILURES-REVIEWS",

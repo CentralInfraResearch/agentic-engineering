@@ -103,6 +103,12 @@ In CIR-01, a bounded synthetic positive/negative control passed in CI. A byte-ve
 
 The CIR-05 event record distinguishes platform records from participant statements and keeps the earlier HTTP 403 access event separate from the later artifact-download HTTP 401. The owner reported that the earlier broad token would not be revoked; that statement is not provider-side evidence. Token-provider status, rotation, and actual exposure remain UNKNOWN. These five workstreams had different tasks and evidence, so their event counts must not be compared as agent performance.
 
+## Historical evidence integration
+
+At the pinned Factory snapshot, `jobs/index.yaml` listed 84 root jobs: 46 `done`, four `error`, and 34 `pending`. The index was generated on 3 December 2026 and is not a census of every task ever created or deleted. Twelve indexed records contained both cost and turn data, one had turns only, and 50 recorded completion times; retries, follow-up jobs and nested attempts are related observations, not independent tasks. Error and resumed cases, including wrapper-finalization failures and usage-limit interruptions, remain part of the history. This source supports a bounded descriptive account of the recorded workflow and its missingness, not a causal efficiency or agent-independence claim. The token-provider state remains unknown.
+
+The item-level provenance, scope, relation, source revision, deduplication family and limitations are recorded in [the historical evidence dossier](../artifacts/CIR-05-E001-dossier.json). The dossier is an evidence index, not a substitute for the pinned upstream records. Raw upstream SHA-256 values not available in this pass remain marked UNKNOWN.
+
 ## 6. Discussion
 
 The strongest supported conclusion is descriptive: in three engineering observations, versioned task and acceptance artifacts, repository changes, CI runs, review, correction records, and distinct owner decisions formed an inspectable event sequence. The record also preserves uncertainty and failures, including procedural deviations and later corrections to summaries.
@@ -124,12 +130,6 @@ The related-work discussion is selective, not a systematic review. The qualitati
 Three naturally occurring engineering cases provide repository-linked observations of externalized tasks, review, correction, validation, and separate owner decisions. They show that an event sequence can be made inspectable while retaining failed attempts, unknowns, and attribution limits. They do not establish a causal benefit, comparative agent performance, or generalizability.
 
 CIR-05-C001 remains proposed. No confirmatory result is available. A future study would need prospectively defined eligible-task intake, retained unsuccessful and excluded cases, comparable effort and cost capture, and outcomes specified before results are known. Any A/B/C comparison would also need matched tasks, models, information access, budgets, and assignment rules.
-
-## Historical evidence integration
-
-At the pinned Factory snapshot, `jobs/index.yaml` listed 84 root jobs: 46 `done`, four `error`, and 34 `pending`. The index was generated on 3 December 2026 and is not a census of every task ever created or deleted. Twelve indexed records contained both cost and turn data, one had turns only, and 50 recorded completion times; retries, follow-up jobs and nested attempts are related observations, not independent tasks. Error and resumed cases, including wrapper-finalization failures and usage-limit interruptions, remain part of the history. This source supports a bounded descriptive account of the recorded workflow and its missingness, not a causal efficiency or agent-independence claim. The token-provider state remains unknown.
-
-The item-level provenance, scope, relation, source revision, deduplication family and limitations are recorded in [the historical evidence dossier](../artifacts/CIR-05-E001-dossier.json). The dossier is an evidence index, not a substitute for the pinned upstream records. Raw upstream SHA-256 values not available in this pass remain marked UNKNOWN.
 
 ## References
 

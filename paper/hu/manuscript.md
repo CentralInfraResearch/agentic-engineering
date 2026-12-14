@@ -103,6 +103,12 @@ A CIR-01-ben egy korlátozott, szintetikus pozitív/negatív kontroll ment át C
 
 A CIR-05 eseményrekordja elkülöníti a platformrekordokat a résztvevői állításoktól, és a korábbi HTTP 403 hozzáférési eseményt a későbbi artifactletöltési HTTP 401-től. A tulajdonos azt közölte, hogy a korábbi, széles jogosultságú tokent nem vonja vissza; ez nem szolgáltatói oldali evidencia. A token provider állapota, a rotáció és a tényleges kitettség UNKNOWN. Az öt munkaszál feladatai és evidenciái eltértek, ezért eseményszámaik nem hasonlíthatók össze ügynökteljesítményként.
 
+## Történeti evidencia integrálása
+
+A rögzített Factory-pillanatban a `jobs/index.yaml` 84 gyökérfeladatot sorolt fel: 46 `done`, négy `error` és 34 `pending` állapotút. Az index 2026. december 3-án készült, ezért nem népszámlálása minden valaha létrehozott vagy törölt feladatnak. Tizenkét rekordban költség- és turn-adat, egyben csak turn-adat, 50 rekordban pedig befejezési idő szerepelt; az újrapróbálások, folytató feladatok és beágyazott kísérletek összefüggő megfigyelések, nem független feladatok. A hibás és folytatott esetek, köztük a wrapper-finalizálási hibák és használati korlát miatti megszakítások is a történet részei. Ez a forrás a rögzített folyamat és adathiány leíró esettanulmányát támasztja alá, nem oksági hatékonysági vagy ügynökfüggetlenségi állítást. A token szolgáltatói állapota továbbra is ismeretlen.
+
+A tételenkénti eredet, hatókör, kapcsolat, forrásrevízió, deduplikációs család és korlát a [történeti evidencia-dossziéban](../../artifacts/CIR-05-E001-dossier.json) található. A dosszié evidenciaindex, nem helyettesíti a rögzített upstream forrásokat. Az ebben a körben nem ellenőrzött nyers upstream SHA-256 értékek UNKNOWN státuszban maradnak.
+
 ## 6. Diszkusszió
 
 A legerősebb alátámasztott következtetés leíró: három mérnöki megfigyelésben a verziózott feladat- és elfogadási artifactok, repository-változások, CI-futások, review-k, korrekciók és külön tulajdonosi döntések ellenőrizhető eseménysort alkottak. A rekord megőrzi a bizonytalanságot és sikertelen eseményeket, köztük eljárási eltéréseket és összefoglalók későbbi javítását.
@@ -126,12 +132,6 @@ A szakirodalmi rész szelektív, nem szisztematikus áttekintés. A tanulmány n
 Három természetes módon kialakult mérnöki eset repositoryhoz kapcsolt megfigyeléseket ad a külső feladat- és kritériumrögzítésről, review-ról, korrekcióról, validációról és külön tulajdonosi döntésekről. Azt mutatják, hogy az eseménysor ellenőrizhetővé tehető a sikertelen próbálkozások, ismeretlenek és attribúciós korlátok megőrzése mellett. Oksági előnyt, összehasonlító ügynökteljesítményt vagy általánosíthatóságot nem igazolnak.
 
 A CIR-05-C001 státusza proposed. Megerősítő eredmény nincs. Egy jövőbeli vizsgálatnak előre definiált jogosultfeladat-beválasztásra, a sikertelen és kizárt esetek megőrzésére, összehasonlítható erőfeszítés- és költségadatokra, valamint az eredmények megismerése előtt rögzített kimenetekre lenne szüksége. A/B/C összevetéshez párosított feladatok, modellek, információhozzáférés, keretek és kiosztási szabályok is kellenének.
-
-## Történeti evidencia integrálása
-
-A rögzített Factory-pillanatban a `jobs/index.yaml` 84 gyökérfeladatot sorolt fel: 46 `done`, négy `error` és 34 `pending` állapotút. Az index 2026. december 3-án készült, ezért nem népszámlálása minden valaha létrehozott vagy törölt feladatnak. Tizenkét rekordban költség- és turn-adat, egyben csak turn-adat, 50 rekordban pedig befejezési idő szerepelt; az újrapróbálások, folytató feladatok és beágyazott kísérletek összefüggő megfigyelések, nem független feladatok. A hibás és folytatott esetek, köztük a wrapper-finalizálási hibák és használati korlát miatti megszakítások is a történet részei. Ez a forrás a rögzített folyamat és adathiány leíró esettanulmányát támasztja alá, nem oksági hatékonysági vagy ügynökfüggetlenségi állítást. A token szolgáltatói állapota továbbra is ismeretlen.
-
-A tételenkénti eredet, hatókör, kapcsolat, forrásrevízió, deduplikációs család és korlát a [történeti evidencia-dossziéban](../../artifacts/CIR-05-E001-dossier.json) található. A dosszié evidenciaindex, nem helyettesíti a rögzített upstream forrásokat. Az ebben a körben nem ellenőrzött nyers upstream SHA-256 értékek UNKNOWN státuszban maradnak.
 
 ## Hivatkozások
 
