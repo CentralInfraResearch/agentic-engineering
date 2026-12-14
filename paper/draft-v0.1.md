@@ -135,11 +135,13 @@ CIR-05-C001 remains proposed. No confirmatory result is available. A future stud
 
 ## Reproducibility
 
+The included package contains the aggregate census and reconstruction script, but not a second copy of the source YAML. For a rebuild, retrieve `jobs/index.yaml` from the exact pinned upstream commit, place it beside the script as `jobs-index.yaml`, and run the documented command. The script has not been executed as part of this manuscript revision.
+
 The task-population description is pinned to `CentralInfraCore/cic-factory@4c0f4763c92ec74353e8eaa75cf6883f7b2b6946:jobs/index.yaml` (generated 2026-12-03 21:55:13 UTC; Git blob `f0dc73753355a6ddf64af0be862d43cc0c4ace10`; raw SHA-256 `9765eb5e6a2747acaff13f08b13329f05d4f60bef1b9b968a1cd3890a940bd19`) and the corresponding factory-core specification at `6edef71`. The index contains 84 job records: 44 without a parent and 40 child/follow-up records. Its recorded states are 46 done, four error, and 34 pending at the snapshot time. Parent links resolve within the indexed population.
 
 Cost and duration fields are incomplete: 11 records contain both cost and turn data, one additional record has turn data only, and 72 have neither. Completion timestamps exist for 50 records; both start and completion exist for 49. These timestamps are not active effort measures. Pending records are right-censored at the snapshot; error is a heterogeneous state, and done indicates the Factory output/review gate rather than independent quality. The three case studies have distinct sampling frames; CASE-002's five repositories share an implementation and are not five independent cases. Later five-stream observations are retrospective, not preregistered. Token-provider status and rotation remain UNKNOWN.
 
-The supplementary directory contains the exact indexed YAML bytes, the derived 84-record census JSON, and a small rebuild script. This makes the index-level counts reproducible without executing Factory jobs. It does not recover omitted, rejected, deleted, or unindexed work. Seven `review.md` records are included in the dossier as selected qualitative examples, not a random sample. Two discrepancies remain open: the Forms-oracle cost/turn figures and POC-A2's 149-versus-150 test count.
+The supplementary directory contains the aggregate 84-record census, a reconstruction script, and instructions to obtain the source bytes from the pinned upstream commit; it does not duplicate the raw YAML. The script verifies the Git blob before counting. Seven selected `review.md` records are described in the dossier as qualitative examples, not a random sample. Two discrepancies remain open: Forms-oracle cost/turn accounting and POC-A2's 149-versus-150 test count. The package does not recover omitted, rejected, deleted, or unindexed work.
 
 ## Supplementary Artifacts
 
