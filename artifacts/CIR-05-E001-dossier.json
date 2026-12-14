@@ -7,10 +7,10 @@
   "claim_scope": "The claim remains proposed. Relations below are item-specific; this aggregate relation does not promote or settle the claim.",
   "evidence_family": "C5-factory-job-history",
   "original_purpose": "Operational job lifecycle, review gating, error handling, retries and available effort/turn metadata; not designed as controlled efficacy trial.",
-  "scope": "Pinned Factory main tree index generated 2026-12-03; 84 root jobs; four error, 46 done, 34 pending; incomplete historical task/review/cost coverage.",
-  "measurement_unit": "root job record; attempts/retries are nested and are not independent tasks",
+  "scope": "Pinned Factory main tree index generated 2026-12-03; 84 indexed job records: 44 parentless and 40 child/follow-up; four error, 46 done, 34 pending; incomplete historical task/review/cost coverage.",
+  "measurement_unit": "indexed job record; 44 parentless root records and 40 child/follow-up records; retries/attempts are not independent tasks",
   "metrics": {
-    "root_jobs": 84,
+    "root_jobs": 44,
     "done": 46,
     "error": 4,
     "pending": 34,
@@ -19,17 +19,21 @@
     "no_cost_or_turn_records": 72,
     "completion_time_records": 50,
     "review_markdown_paths": 12,
-    "one_review_empty": true
+    "one_review_empty": true,
+    "indexed_job_records": 84,
+    "parentless_records": 44,
+    "child_follow_up_records": 40,
+    "start_and_completion_time_records": 49
   },
   "sources": [
     {
       "id": "C5-JOB-INDEX",
       "repository": "CentralInfraCore/cic-factory",
       "commit": "4c0f4763c92ec74353e8eaa75cf6883f7b2b6946",
-      "path": "jobs/index.yaml and root job metadata",
+      "path": "jobs/index.yaml and indexed job metadata",
       "url": "https://github.com/CentralInfraCore/cic-factory/tree/4c0f4763c92ec74353e8eaa75cf6883f7b2b6946",
       "family": "C5-factory-job-history",
-      "role": "84-job point-in-time population, counts, partial timing and usage data",
+      "role": "84-entry point-in-time job index, relationships, state counts, partial timing and usage data",
       "raw_sha256": "UNKNOWN:not rehashed in this pass",
       "relation": "partial"
     },
@@ -77,21 +81,21 @@
     "Job review/owner acceptance is not equivalent to independent human validation"
   ],
   "counterevidence_and_negative_results": [
-    "84 indexed roots are not all ever-created/deleted/unregistered tasks",
+    "84 indexed job records are not a census of every task ever created/deleted/unregistered",
     "At least 34 pending at index time; denominator is task-state snapshot, not completed study cases",
-    "Only 12 have cost+turn data, one turns-only; most lack comparable effort metrics",
+    "11 records have cost+turn data, one has turns only, and 72 have neither; most lack comparable effort metrics",
     "Retries and follow-up child jobs are correlated with root tasks",
     "No control group or matched alternative workflow; no causal efficiency claim"
   ],
   "known_limitations": [
-    "84 indexed roots are not all ever-created/deleted/unregistered tasks",
+    "84 indexed job records are not a census of every task ever created/deleted/unregistered",
     "At least 34 pending at index time; denominator is task-state snapshot, not completed study cases",
-    "Only 12 have cost+turn data, one turns-only; most lack comparable effort metrics",
+    "11 records have cost+turn data, one has turns only, and 72 have neither; most lack comparable effort metrics",
     "Retries and follow-up child jobs are correlated with root tasks",
     "No control group or matched alternative workflow; no causal efficiency claim"
   ],
   "raw_primary_artifact_digests": "UNKNOWN unless a full SHA-256 value is explicitly recorded per source; source Git commits and immutable URLs pin the referenced revision but are not substitutes for raw-file SHA-256.",
-  "interpretation": "The existing record can support a bounded descriptive longitudinal engineering case study after task relationships and missingness are coded. It cannot support causal efficiency or agent-independent claims. The token-provider state remains UNKNOWN.",
-  "minimum_future_protocol": "Use a descriptive census of the pinned 84-root snapshot, retaining error/pending/retry/follow-up and missing-data states. Do not infer unregistered/deleted population or causal effects. For a future efficacy claim, pre-register matched tasks, fixed models/tools/budgets, independent review criteria, and complete time/token/correction logs; treat that as a separate prospective study.",
+  "interpretation": "The pinned index supports a bounded descriptive, point-in-time account of 84 indexed job records and three separately sampled case histories. The index alone is not longitudinal evidence; use 'longitudinal' only after reconstructing a timestamped event sequence from source records. It cannot support causal efficiency or agent-independent claims. The token-provider state remains UNKNOWN.",
+  "minimum_future_protocol": "Use a descriptive census of the pinned 84-record index, distinguishing 44 parentless records from 40 child/follow-up records, retaining error/pending/retry/follow-up and missing-data states. Do not infer unregistered/deleted population or causal effects. For a future efficacy claim, pre-register matched tasks, fixed models/tools/budgets, independent review criteria, and complete time/token/correction logs; treat that as a separate prospective study.",
   "executed_in_this_package": false
 }
