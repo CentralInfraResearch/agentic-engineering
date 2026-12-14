@@ -1,6 +1,6 @@
 # Evidence-Gated Agentic Engineering: Three Observational Cases
 
-**Working manuscript v0.12 · 2026-12-14**  
+**Working manuscript v0.13 · 2026-12-14**  
 **Claim:** CIR-05-C001 — proposed  
 **Study design:** Three engineering observations; not a controlled comparison  
 **Status:** Draft; not peer reviewed
@@ -109,6 +109,8 @@ At the pinned Factory snapshot, `jobs/index.yaml` listed 84 indexed job records:
 
 The item-level provenance, scope, relation, source revision, deduplication family and limitations are recorded in [the historical evidence dossier](../artifacts/CIR-05-E001-dossier.json). The dossier is an evidence index, not a substitute for the pinned upstream records. Raw upstream SHA-256 values not available in this pass remain marked UNKNOWN.
 
+A separate review-level extraction examined seven selected `review.md` files from the same pinned Factory index. They document heterogeneous events: a failed run and resume followed by correction of reviewer claims; a negative-control rollback that caused two tests to fail; a defect found on a real OCI path; a review with no additional agent or independent human reviewer; a skipped specification gate; and an audit in which only two of nine claimed gaps were independently checked. The selection is purposive and these seven records cannot estimate how often such events occurred. The index's decimal sum of recorded costs is USD 134.3395561999999992, while its declared rounded total is USD 134.3396; this is rounding, not an additional cost. A separate Forms-oracle record has unreconciled cost/turn values, and one POC-A2 review reports 149 tests against a local 150-pass result; these values are kept separate.
+
 ## 6. Discussion
 
 The strongest supported conclusion is descriptive: in three engineering observations, versioned task and acceptance artifacts, repository changes, CI runs, review, correction records, and distinct owner decisions formed an inspectable event sequence. The record also preserves uncertainty and failures, including procedural deviations and later corrections to summaries.
@@ -133,9 +135,11 @@ CIR-05-C001 remains proposed. No confirmatory result is available. A future stud
 
 ## Reproducibility
 
-The task-population description is pinned to the `cic-factory` index at `4c0f4763` (generated 2026-12-03 21:55 UTC) and the corresponding factory-core specification at `6edef71`. The index contains 84 job records: 44 without a parent and 40 child/follow-up records. Its recorded states are 46 done, four error, and 34 pending at the snapshot time. Parent links resolve within the indexed population.
+The task-population description is pinned to `CentralInfraCore/cic-factory@4c0f4763c92ec74353e8eaa75cf6883f7b2b6946:jobs/index.yaml` (generated 2026-12-03 21:55:13 UTC; Git blob `f0dc73753355a6ddf64af0be862d43cc0c4ace10`; raw SHA-256 `9765eb5e6a2747acaff13f08b13329f05d4f60bef1b9b968a1cd3890a940bd19`) and the corresponding factory-core specification at `6edef71`. The index contains 84 job records: 44 without a parent and 40 child/follow-up records. Its recorded states are 46 done, four error, and 34 pending at the snapshot time. Parent links resolve within the indexed population.
 
 Cost and duration fields are incomplete: 11 records contain both cost and turn data, one additional record has turn data only, and 72 have neither. Completion timestamps exist for 50 records; both start and completion exist for 49. These timestamps are not active effort measures. Pending records are right-censored at the snapshot; error is a heterogeneous state, and done indicates the Factory output/review gate rather than independent quality. The three case studies have distinct sampling frames; CASE-002's five repositories share an implementation and are not five independent cases. Later five-stream observations are retrospective, not preregistered. Token-provider status and rotation remain UNKNOWN.
+
+The supplementary directory contains the exact indexed YAML bytes, the derived 84-record census JSON, and a small rebuild script. This makes the index-level counts reproducible without executing Factory jobs. It does not recover omitted, rejected, deleted, or unindexed work. Seven `review.md` records are included in the dossier as selected qualitative examples, not a random sample. Two discrepancies remain open: the Forms-oracle cost/turn figures and POC-A2's 149-versus-150 test count.
 
 ## Supplementary Artifacts
 
