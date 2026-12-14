@@ -37,6 +37,14 @@ A [CodeAgent](https://aclanthology.org/2024.emnlp-main.632/) automatizált, töb
 
 Ezek releváns kontextust adnak, de egységük, beavatkozásuk és kimenetük eltér. A tanulmány nem állítja, hogy a CIR-munkafolyamat jobb lenne az említett megközelítéseknél.
 
+### A szervezeti memória és az ügynökkontextus-vizsgálatok szűkítik a tág állításokat
+
+A szervezeti tudás külső megőrzése régi kutatási terület. Walsh és Ungson a szervezeti memóriát a szervezet múltjából megőrzött, jelenlegi döntésekhez visszakereshető információként modellezi, tárolási helyekkel, valamint megszerzési, megőrzési és visszakeresési folyamatokkal (1991, [DOI 10.5465/AMR.1991.4278992](https://doi.org/10.5465/AMR.1991.4278992)). Nevo és Wand a szervezeti memória információs rendszereit a transzaktív memóriával kapcsolja össze; kiemelik azokat a címtárakat, amelyek segítenek a tagoknak megtalálni a megosztott tudást (2005, [DOI 10.1016/j.dss.2004.03.002](https://doi.org/10.1016/j.dss.2004.03.002)). A ScienceDirect rekordja és absztraktja hozzáférhető volt, a teljes cikket azonban ebben az áttekintésben nem sikerült visszanyerni. Ezek a munkák kizárják a külső szervezeti memória önmagában vett újdonságát.
+
+A kódoló ügynökökről szóló újabb empirikus eredmények vegyesek és feladatfüggők. A METR tapasztalt nyílt forráskódú fejlesztőkön, ismerős repositorykban végzett randomizált vizsgálata szerint a 2025 eleji AI-eszközök az adott környezetben növelték a feladat-befejezési időt; ez nem teszteli közvetlenül a Factory elfogadási- és evidencia-életciklusát (Becker és mtsai, 2025, [arXiv:2507.09089](https://arxiv.org/abs/2507.09089)). Az AGENTS.md-vizsgálat repositoryszintű utasításfájlokat elemez, és kevés javulást talál a feladat sikerében, miközben változik a feltárás és tesztelés módja (Gloaguen és mtsai, 2026, [arXiv:2602.11988](https://arxiv.org/abs/2602.11988)). Ez közvetlen ellenpélda arra az egyszerű állításra, hogy a tartós repositorykontextus hozzáadása szükségképpen javítja az ügynökök eredményeit.
+
+Az ESEM 2026 megfigyeléses vizsgálata 103 repository 669 fejlesztőjét, 11 metrikát és 228 kontrollrepositoryt elemzi; a vizsgált környezetben nem talált produktív erőfeszítés-csökkenésre utaló bizonyítékot, és változásokat figyelt meg a dokumentációs/tesztelési aktivitásban (Hamza és mtsai, 2026, [DOI 10.4230/LIPIcs.ESEM.2026.67](https://doi.org/10.4230/LIPIcs.ESEM.2026.67)). Populációja és kimenetei eltérnek a gondosan kiválasztott mérnöki esetsorozattól. A CIR-05 szűk kérdése ezért leíró: hogyan kerül külső formába, és hogyan marad összekapcsolva a feladatállapot, az elfogadási feltétel, a review-döntés és az evidencia a végrehajtó váltásakor. A 84 rekordos rekonstrukció nem bizonyítja a populáció teljességét, oksági hatást, termelékenységet vagy az egyszerűbb utasításokkal szembeni fölényt; a szelekció és a hiányos ráfordítási mezők lényeges korlátok.
+
 ## 3. Módszer és vizsgálati terv
 
 ### 3.1 Esetek és munkafolyamat
@@ -159,3 +167,11 @@ A csomagnak tartalmaznia kell a rögzített feladatindexet, sémát/specifikáci
 - [METR 2026. februári módszertani frissítés](https://metr.org/blog/2026-02-24-uplift-update/).
 - Hamza, Siemon és Awan (2026), [ESEM 2026 fejlesztői viselkedésvizsgálat](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67).
 - [CodeAgent, EMNLP 2024](https://aclanthology.org/2024.emnlp-main.632/).
+
+### További feldolgozott szakirodalom
+
+- Walsh, J. P., & Ungson, G. R. (1991). Organizational Memory. *Academy of Management Review*, 16(1), 57–91. https://doi.org/10.5465/AMR.1991.4278992.
+- Nevo, D., & Wand, Y. (2005). Organizational memory information systems: a transactive memory approach. *Decision Support Systems*, 39(4), 549–562. https://doi.org/10.1016/j.dss.2004.03.002.
+- Becker, J., Rush, N., Barnes, B., & Rein, D. (2025). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv:2507.09089. https://arxiv.org/abs/2507.09089.
+- Gloaguen, S., et al. (2026). Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents? arXiv:2602.11988. https://arxiv.org/abs/2602.11988.
+- Hamza, M., Siemon, D., & Awan, W. N. (2026). Does Working with AI Agents Change How Developers Code, Test, and Review? *ESEM 2026*, LIPIcs 394, Article 67. https://doi.org/10.4230/LIPIcs.ESEM.2026.67.
