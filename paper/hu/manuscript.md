@@ -137,11 +137,13 @@ A CIR-05-C001 státusza proposed. Megerősítő eredmény nincs. Egy jövőbeli 
 
 ## Reprodukálhatóság
 
+A csomag az összesített cenzust és az újraépítő scriptet tartalmazza, a forrás-YAML másolatát nem. Újraépítéshez a pontosan rögzített upstream commitból kell letölteni a `jobs/index.yaml` fájlt, a script mellé `jobs-index.yaml` néven elhelyezni, majd a dokumentált parancsot futtatni. A scriptet ennek a kéziratverziónak az elkészítésekor nem futtattuk.
+
 A feladatpopuláció leírása a `CentralInfraCore/cic-factory@4c0f4763c92ec74353e8eaa75cf6883f7b2b6946:jobs/index.yaml` forrásfájlhoz kötött (generálva: 2026-12-03 21:55:13 UTC; Git-blob: `f0dc73753355a6ddf64af0be862d43cc0c4ace10`; nyers SHA-256: `9765eb5e6a2747acaff13f08b13329f05d4f60bef1b9b968a1cd3890a940bd19`), valamint a kapcsolódó `6edef71` factory-core specifikációhoz. Az index 84 feladatbejegyzést tartalmaz: 44 parent nélküli és 40 child/follow-up rekordot. A snapshot időpontjában rögzített státuszok: 46 done, 4 error és 34 pending. A parent-hivatkozások az indexelt populáción belül feloldhatók.
 
 A költség- és időtartammezők hiányosak: 11 rekordban költség- és turn-adat is van, egy további rekordban csak turn-adat, 72 rekordban egyik sincs. Befejezési időbélyeg 50 rekordnál, kezdési és befejezési idő együtt 49-nél található. Ezek az időbélyegek nem aktív ráfordítási mértékek. A pending rekordok a snapshotnál jobbról cenzoráltak; az error heterogén állapot, a done pedig a Factory output/review kapuját jelenti, nem független minőségbiztosítást. A három esettanulmány mintavételi kerete különböző; a CASE-002 öt repositoryja közös implementációt használ, ezért nem öt független eset. A későbbi ötszálas megfigyelések retrospektívek, nem preregisztráltak. A token provider állapota és a rotáció UNKNOWN.
 
-A kiegészítő könyvtár tartalmazza a pontos indexelt YAML-bájtokat, a belőlük előállított 84 rekordos cenzus-JSON-t és az újraépítő scriptet. Így az indexszintű darabszámok Factory-feladatok futtatása nélkül reprodukálhatók. Ez nem állítja helyre a kihagyott, elutasított, törölt vagy indexbe fel nem vett munkákat. A dosszié hét `review.md` fájlt tartalmaz kiválasztott kvalitatív példaként, nem véletlen mintaként. Két eltérés nyitott: a Forms-oracle költség/turn adatai, illetve a POC-A2 149 kontra 150 tesztszáma.
+A kiegészítő könyvtár a 84 rekord összesített cenzusát, az újraépítő scriptet és a pontosan rögzített upstream commitból történő forrásletöltés útmutatóját tartalmazza; a nyers YAML-t nem másolja le. A script a számlálás előtt ellenőrzi a Git-blobazonosítót. A dosszié hét kiválasztott `review.md` fájlt mutat be kvalitatív példaként, nem véletlen mintaként. Két eltérés nyitott: a Forms-oracle költség/turn elszámolása, valamint a POC-A2 149 kontra 150 tesztszáma. A csomag nem állítja helyre a kihagyott, elutasított, törölt vagy indexbe fel nem vett munkákat.
 
 ## Kiegészítő artifactok
 
