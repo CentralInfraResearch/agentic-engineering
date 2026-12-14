@@ -1,6 +1,6 @@
 # Evidence-Gated Agentic Engineering: Three Observational Cases
 
-**Working manuscript v0.14 · 2026-12-14**  
+**Working manuscript v0.15 · 2026-12-14**  
 **Claim:** CIR-05-C001 — proposed  
 **Study design:** Three engineering observations; not a controlled comparison  
 **Status:** Draft; not peer reviewed
@@ -150,7 +150,7 @@ CIR-05-C001 remains proposed. No confirmatory result is available. A future stud
 
 ## Reproducibility
 
-The included package contains the aggregate census and reconstruction script, but not a second copy of the source YAML. For a rebuild, retrieve `jobs/index.yaml` from the exact pinned upstream commit, place it beside the script as `jobs-index.yaml`, and run the documented command. The script has not been executed as part of this manuscript revision.
+The included package contains the aggregate census and reconstruction script, but not a second copy of the source YAML. A prior local execution, recorded on 2026-12-14 at 18:43 UTC, fetched the script from the CIR-05 PR #11 branch at HEAD `e798a61f95a1bc911286776db493c4e712ba91fa` and ran `python3 rebuild_census.py` against the pinned source bytes. The local script SHA-256 was `a086d19385597cd253b6b4cca0581cbb63cd1ff1fc210116981dd07aca10e94f`; the source commit, Git blob, and raw SHA-256 are recorded below. The run reported a successful Git-blob check and an 84-record output semantically equal as parsed JSON to the included census; the raw JSON bytes differ in key ordering. The generated output and a machine-readable execution record are preserved in `paper/supplementary/CIR-05-reproducibility/`. This was a local historical execution, not a CI run or independent reproduction; Python/PyYAML versions and further environment details are UNKNOWN. The current v0.15 manuscript update did not rerun the script. It does not execute Factory jobs or replay historical work.
 
 The task-population description is pinned to `CentralInfraCore/cic-factory@4c0f4763c92ec74353e8eaa75cf6883f7b2b6946:jobs/index.yaml` (generated 2026-12-03 21:55:13 UTC; Git blob `f0dc73753355a6ddf64af0be862d43cc0c4ace10`; raw SHA-256 `9765eb5e6a2747acaff13f08b13329f05d4f60bef1b9b968a1cd3890a940bd19`) and the corresponding factory-core specification at `6edef71`. The index contains 84 job records: 44 without a parent and 40 child/follow-up records. Its recorded states are 46 done, four error, and 34 pending at the snapshot time. Parent links resolve within the indexed population.
 
