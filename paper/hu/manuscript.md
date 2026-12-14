@@ -1,6 +1,6 @@
 # Evidenciakapuval szabályozott agentikus mérnöki munka: három megfigyeléses eset
 
-**Munkakézirat v0.12 · 2026-12-14**  
+**Munkakézirat v0.13 · 2026-12-14**  
 **Állítás:** CIR-05-C001 — proposed  
 **Vizsgálati terv:** három mérnöki megfigyelés; nem kontrollált összehasonlítás  
 **Státusz:** draft; szakmai lektorálás még nem történt
@@ -109,6 +109,8 @@ A rögzített Factory-pillanatban a `jobs/index.yaml` 84 indexelt feladatbejegyz
 
 A tételenkénti eredet, hatókör, kapcsolat, forrásrevízió, deduplikációs család és korlát a [történeti evidencia-dossziéban](../../artifacts/CIR-05-E001-dossier.json) található. A dosszié evidenciaindex, nem helyettesíti a rögzített upstream forrásokat. Az ebben a körben nem ellenőrzött nyers upstream SHA-256 értékek UNKNOWN státuszban maradnak.
 
+Ugyanennek a rögzített Factory-indexnek hét, kiválasztott `review.md` fájlját is feldolgoztuk. Heterogén eseményeket dokumentálnak: sikertelen futást és folytatást, amelyet a reviewer állításainak javítása követett; egy negatív kontroll visszavonását, amely két teszt hibáját eredményezte; valós OCI-útvonalon feltárt hibát; olyan review-t, amelyben nem volt további ügynök vagy független emberi reviewer; kihagyott specifikációs kaput; valamint olyan auditot, amely kilenc állított résből csak kettőt ellenőrzött függetlenül. A kiválasztás célzott, ezért ez a hét rekord nem becsüli meg az események gyakoriságát. Az indexben rögzített költségmezők decimális összege 134.3395561999999992 USD, a közölt, kerekített összeg 134.3396 USD; ez kerekítés, nem további költség. Egy külön Forms-oracle rekord költség/turn adatai feloldatlanul eltérnek, egy POC-A2 review pedig 149 tesztet említ a helyi 150 PASS eredménnyel szemben; ezeket az értékeket külön tartjuk.
+
 ## 6. Diszkusszió
 
 A legerősebb alátámasztott következtetés leíró: három mérnöki megfigyelésben a verziózott feladat- és elfogadási artifactok, repository-változások, CI-futások, review-k, korrekciók és külön tulajdonosi döntések ellenőrizhető eseménysort alkottak. A rekord megőrzi a bizonytalanságot és sikertelen eseményeket, köztük eljárási eltéréseket és összefoglalók későbbi javítását.
@@ -135,9 +137,11 @@ A CIR-05-C001 státusza proposed. Megerősítő eredmény nincs. Egy jövőbeli 
 
 ## Reprodukálhatóság
 
-A feladatpopuláció leírása a `cic-factory` `4c0f4763` revíziójú indexéhez (generálva: 2026-12-03 21:55 UTC) és a kapcsolódó `6edef71` factory-core specifikációhoz kötött. Az index 84 feladatbejegyzést tartalmaz: 44 parent nélküli és 40 child/follow-up rekordot. A snapshot időpontjában rögzített státuszok: 46 done, 4 error és 34 pending. A parent-hivatkozások az indexelt populáción belül feloldhatók.
+A feladatpopuláció leírása a `CentralInfraCore/cic-factory@4c0f4763c92ec74353e8eaa75cf6883f7b2b6946:jobs/index.yaml` forrásfájlhoz kötött (generálva: 2026-12-03 21:55:13 UTC; Git-blob: `f0dc73753355a6ddf64af0be862d43cc0c4ace10`; nyers SHA-256: `9765eb5e6a2747acaff13f08b13329f05d4f60bef1b9b968a1cd3890a940bd19`), valamint a kapcsolódó `6edef71` factory-core specifikációhoz. Az index 84 feladatbejegyzést tartalmaz: 44 parent nélküli és 40 child/follow-up rekordot. A snapshot időpontjában rögzített státuszok: 46 done, 4 error és 34 pending. A parent-hivatkozások az indexelt populáción belül feloldhatók.
 
 A költség- és időtartammezők hiányosak: 11 rekordban költség- és turn-adat is van, egy további rekordban csak turn-adat, 72 rekordban egyik sincs. Befejezési időbélyeg 50 rekordnál, kezdési és befejezési idő együtt 49-nél található. Ezek az időbélyegek nem aktív ráfordítási mértékek. A pending rekordok a snapshotnál jobbról cenzoráltak; az error heterogén állapot, a done pedig a Factory output/review kapuját jelenti, nem független minőségbiztosítást. A három esettanulmány mintavételi kerete különböző; a CASE-002 öt repositoryja közös implementációt használ, ezért nem öt független eset. A későbbi ötszálas megfigyelések retrospektívek, nem preregisztráltak. A token provider állapota és a rotáció UNKNOWN.
+
+A kiegészítő könyvtár tartalmazza a pontos indexelt YAML-bájtokat, a belőlük előállított 84 rekordos cenzus-JSON-t és az újraépítő scriptet. Így az indexszintű darabszámok Factory-feladatok futtatása nélkül reprodukálhatók. Ez nem állítja helyre a kihagyott, elutasított, törölt vagy indexbe fel nem vett munkákat. A dosszié hét `review.md` fájlt tartalmaz kiválasztott kvalitatív példaként, nem véletlen mintaként. Két eltérés nyitott: a Forms-oracle költség/turn adatai, illetve a POC-A2 149 kontra 150 tesztszáma.
 
 ## Kiegészítő artifactok
 
