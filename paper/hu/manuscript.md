@@ -127,6 +127,12 @@ Három természetes módon kialakult mérnöki eset repositoryhoz kapcsolt megfi
 
 A CIR-05-C001 státusza proposed. Megerősítő eredmény nincs. Egy jövőbeli vizsgálatnak előre definiált jogosultfeladat-beválasztásra, a sikertelen és kizárt esetek megőrzésére, összehasonlítható erőfeszítés- és költségadatokra, valamint az eredmények megismerése előtt rögzített kimenetekre lenne szüksége. A/B/C összevetéshez párosított feladatok, modellek, információhozzáférés, keretek és kiosztási szabályok is kellenének.
 
+## Történeti evidencia integrálása
+
+A rögzített Factory-pillanatban a `jobs/index.yaml` 84 gyökérfeladatot sorolt fel: 46 `done`, négy `error` és 34 `pending` állapotút. Az index 2026. december 3-án készült, ezért nem népszámlálása minden valaha létrehozott vagy törölt feladatnak. Tizenkét rekordban költség- és turn-adat, egyben csak turn-adat, 50 rekordban pedig befejezési idő szerepelt; az újrapróbálások, folytató feladatok és beágyazott kísérletek összefüggő megfigyelések, nem független feladatok. A hibás és folytatott esetek, köztük a wrapper-finalizálási hibák és használati korlát miatti megszakítások is a történet részei. Ez a forrás a rögzített folyamat és adathiány leíró esettanulmányát támasztja alá, nem oksági hatékonysági vagy ügynökfüggetlenségi állítást. A token szolgáltatói állapota továbbra is ismeretlen.
+
+A tételenkénti eredet, hatókör, kapcsolat, forrásrevízió, deduplikációs család és korlát a [történeti evidencia-dossziéban](../../artifacts/CIR-05-E001-dossier.json) található. A dosszié evidenciaindex, nem helyettesíti a rögzített upstream forrásokat. Az ebben a körben nem ellenőrzött nyers upstream SHA-256 értékek UNKNOWN státuszban maradnak.
+
 ## Hivatkozások
 
 - [CASE-001 forrásrekord és repository-előzmény](https://github.com/CentralInfraResearch/agentic-engineering/tree/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations).

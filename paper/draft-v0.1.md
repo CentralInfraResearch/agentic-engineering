@@ -125,6 +125,12 @@ Three naturally occurring engineering cases provide repository-linked observatio
 
 CIR-05-C001 remains proposed. No confirmatory result is available. A future study would need prospectively defined eligible-task intake, retained unsuccessful and excluded cases, comparable effort and cost capture, and outcomes specified before results are known. Any A/B/C comparison would also need matched tasks, models, information access, budgets, and assignment rules.
 
+## Historical evidence integration
+
+At the pinned Factory snapshot, `jobs/index.yaml` listed 84 root jobs: 46 `done`, four `error`, and 34 `pending`. The index was generated on 3 December 2026 and is not a census of every task ever created or deleted. Twelve indexed records contained both cost and turn data, one had turns only, and 50 recorded completion times; retries, follow-up jobs and nested attempts are related observations, not independent tasks. Error and resumed cases, including wrapper-finalization failures and usage-limit interruptions, remain part of the history. This source supports a bounded descriptive account of the recorded workflow and its missingness, not a causal efficiency or agent-independence claim. The token-provider state remains unknown.
+
+The item-level provenance, scope, relation, source revision, deduplication family and limitations are recorded in [the historical evidence dossier](../artifacts/CIR-05-E001-dossier.json). The dossier is an evidence index, not a substitute for the pinned upstream records. Raw upstream SHA-256 values not available in this pass remain marked UNKNOWN.
+
 ## References
 
 - [CASE-001 source record and repository history](https://github.com/CentralInfraResearch/agentic-engineering/tree/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations).
