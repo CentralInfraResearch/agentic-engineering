@@ -1,6 +1,6 @@
 # Evidenciakapuval szabályozott agentikus mérnöki munka: három megfigyeléses eset
 
-**Munkakézirat v0.9 · 2026-12-13**  
+**Munkakézirat v0.10 · 2026-12-14**  
 **Állítás:** CIR-05-C001 — proposed  
 **Vizsgálati terv:** három mérnöki megfigyelés; nem kontrollált összehasonlítás  
 **Státusz:** draft; szakmai lektorálás még nem történt
@@ -112,6 +112,8 @@ Ez nem bizonyítja, hogy a külső rögzítés vagy a keresztreview okozta a meg
 A repository- és CI-evidencia javítja a kiválasztott műszaki események visszakövethetőségét, de nem dönti el az attribúciót, oksági hozzájárulást vagy a megfigyelések teljességét. Egy transporthiba miatti UNKNOWN nem értelmezhető a távoli rendszer negatív megfigyeléseként; a sikeres tesztkészlet nem bizonyítja a kutatás teljességét; a digest pedig nem bizonyít szerzőséget vagy emberi elfogadást.
 
 ## 7. Korlátok
+
+A megfigyelési időszakban nem készült teljes nyilvántartás az összes felmerült, elindított, félbehagyott vagy ki nem választott feladatról; ezért az alkalmas feladatok nevezője és a kiválasztási torzítás mértéke ismeretlen. A tulajdonos szakértelme, feladatválasztása, koordinációja és elfogadási döntése a folyamat része volt, de ezek ráfordítását és önálló hatását nem mértük. A résztvevők ismerték a CIC hátterét és egymás munkájára építettek, így a megfigyelések nem támasztanak alá ügynökfüggetlenséget; közös fogalmi háttér közös torzítást is okozhat. Az esetek leíró esettanulmányok, kontrollcsoport, összehasonlítható ráfordítási adatok és előre rögzített feladatbeválasztási nevező nélkül nem alkalmasak hatékonysági vagy oksági állításra.
 
 Ez kis léptékű, három nem független esetet tartalmazó megfigyeléses tanulmány. Nincs párosított A/B/C összehasonlítás, vak kiosztás, visszatartott feladathalmaz, független reprodukció vagy összehasonlítható idő-, token- és költségadat. A CASE-001 retrospektív; a CASE-002 és CASE-003 prospektíven regisztrált, de a későbbi kutatási munkát nem szabad visszamenőleg preregisztráltnak minősíteni. A mérés tudata módosíthatta a későbbi B ciklusokat. A résztvevők ismerték a CIC fogalmi hátterét, és egymás munkájára építettek; a megfigyelések nem bizonyítják a független újrafelfedezést.
 

@@ -1,6 +1,6 @@
 # Evidence-Gated Agentic Engineering: Three Observational Cases
 
-**Working manuscript v0.9 · 2026-12-13**  
+**Working manuscript v0.11 · 2026-12-14**  
 **Claim:** CIR-05-C001 — proposed  
 **Study design:** Three engineering observations; not a controlled comparison  
 **Status:** Draft; not peer reviewed
@@ -41,7 +41,7 @@ These works are relevant context, but their units, interventions, and outcomes d
 
 ### 3.1 Cases and workflow
 
-The observational unit is an engineering task and its documented event sequence. CASE-002 included implementation in five topic repositories, but those repositories shared a task, implementation, and tests; they are deployment instances, not five independent cases.
+The observational unit is an engineering task and its documented event sequence. CASE-002 included implementation in five topic repositories, but those repositories shared a task, implementation, and tests; they are deployment instances, not five independent cases. The three documented cases are not a census of all eligible work: no complete intake register captures every task considered, started, abandoned, excluded, or left unselected during the observation period. Case selection mechanisms and the denominator of eligible tasks are therefore unknown.
 
 The observed process can be represented as:
 
@@ -51,7 +51,7 @@ This is a description of the workflow, not a causal model. A review finding was 
 
 ### 3.2 Evidence and attribution
 
-Repository commits, pinned source files, CI records, test results, and versioned case documents support specific claims about revisions and recorded job outcomes. Conversation records and owner-decision records support parts of the interaction history and role attribution. These sources do not, by themselves, prove causal contribution or independent scientific validity. Where origin or responsibility is not established, attribution remains uncertain.
+Repository commits, pinned source files, CI records, test results, and versioned case documents support specific claims about revisions and recorded job outcomes. Conversation records and owner-decision records support parts of the interaction history and role attribution. The owner supplied task selection, domain knowledge, acceptance decisions, and coordination; these are substantive influences, not a neutral background. Their contribution is not measured separately from the AI tools or workflow. These sources do not, by themselves, prove causal contribution or independent scientific validity. Where origin or responsibility is not established, attribution remains uncertain.
 
 The case documents and source revisions are linked in the References. CASE-002 is linked at the reviewed commit; CASE-003 is linked at its merged documentation commit. The later five-stream observation has a separate source-indexed record.
 
@@ -107,17 +107,17 @@ The CIR-05 event record distinguishes platform records from participant statemen
 
 The strongest supported conclusion is descriptive: in three engineering observations, versioned task and acceptance artifacts, repository changes, CI runs, review, correction records, and distinct owner decisions formed an inspectable event sequence. The record also preserves uncertainty and failures, including procedural deviations and later corrections to summaries.
 
-This does not establish that externalization or cross-review produced the observed corrections. The participants shared context, the tasks were not matched, and review effort and evidence availability differed. A later reviewer may detect an issue because of the review scope or a targeted control, not because of a general capability difference between agents. The five-stream work adds examples of research-specific engineering and source analysis but does not expand the three-case design or provide a comparison condition.
+This does not establish that externalization or cross-review produced the observed corrections. The participants shared context, the tasks were not matched, and review effort and evidence availability differed. The owner’s expertise and coordination may explain part of the observed process, but the available records cannot separate that effect. A later reviewer may detect an issue because of the review scope or a targeted control, not because of a general capability difference between agents. The five-stream work adds examples of research-specific engineering and source analysis but does not expand the three-case design or provide a comparison condition. The shared CIC conceptual background also creates a possible common-mode bias: apparent conceptual coherence across topics is an interpretive hypothesis, not proof of an independently discovered common mechanism.
 
 Repository and CI evidence strengthens traceability for selected technical events. It does not settle attribution, causal contribution, or the completeness of an observation. For example, an UNKNOWN caused by a transport failure cannot be interpreted as a negative observation of the remote system; a passing test suite cannot establish research completeness; and a digest does not prove authorship or human acceptance.
 
 ## 7. Limitations
 
-This is a small observational study with three non-independent cases. There is no matched A/B/C comparison, blinded assignment, held-out task set, independent replication, or comparable time, token, or cost data. CASE-001 is retrospective; CASE-002 and CASE-003 were prospectively registered, but later research work must not be reclassified as preregistered. Measurement awareness may have changed later B cycles. Participants knew the CIC conceptual background and built on each other’s work, so the cases do not demonstrate independent rediscovery.
+This is a small observational study with three non-independent cases and no complete denominator of all eligible, abandoned, excluded, or unselected tasks. There is no matched A/B/C comparison, blinded assignment, held-out task set, independent replication, or comparable time, token, or cost data. Owner expertise, task selection, review effort, and coordination are part of the observed intervention context and are not independently measured. CASE-001 is retrospective; CASE-002 and CASE-003 were prospectively registered, but later research work must not be reclassified as preregistered. Measurement awareness may have changed later B cycles. Participants knew the CIC conceptual background and built on each other’s work, so the cases do not demonstrate independent rediscovery.
 
 Mutation results concern targeted sets rather than held-out mutations. The five-repository CASE-002 rollout shares implementation and tests. CASE-003’s server-side rejection behavior was not directly demonstrated, and the cause of the CI-pacing deviation is unknown. Some role attribution and interaction history rely on participant records. The later five-stream work was conversation-directed and non-preregistered; CIR-02 lacks a frozen denominator, CIR-03’s origin-aware path remains blocked, CIR-04’s controls are characterization rather than security-impact evidence, and CIR-01’s positive reuse result relies on a synthetic closed-world receipt. The real tracer’s coverage remains incomplete. The token-provider state is UNKNOWN.
 
-The related-work discussion is selective, not a systematic review. The paper does not provide confirmatory evidence for CIR-05-C001.
+The related-work discussion is selective, not a systematic review. The qualitative scores in the conversation-sourced critical review are reviewer judgments without a measurement rubric; they are not reported here as empirical results. The paper does not provide confirmatory evidence for CIR-05-C001.
 
 ## 8. Conclusion
 
@@ -131,6 +131,7 @@ CIR-05-C001 remains proposed. No confirmatory result is available. A future stud
 - [CASE-002 prospective observation at its reviewed commit](https://github.com/CentralInfraResearch/agentic-engineering/blob/2f5bb057688ddf72a8d705820980c03d086c0119/experiments/observations/CIR-05-CASE-002.md).
 - [CASE-003 merged documentation](https://github.com/CentralInfraResearch/agentic-engineering/blob/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations/CIR-05-CASE-003.md).
 - [CIR-RESEARCH-OBS-001 source-indexed event record](https://github.com/CentralInfraResearch/agentic-engineering/blob/b01d661e5ca2517b8e30b838df33b32a38d407b1/experiments/evidence/CIR-RESEARCH-OBS-001.md).
+- [CIR-CRITICAL-REVIEW-001 conversation-sourced critique and disposition](../experiments/evidence/CIR-CRITICAL-REVIEW-001.md).
 - [METR randomized trial](https://arxiv.org/abs/2507.09089).
 - [METR February 2026 methods update](https://metr.org/blog/2026-02-24-uplift-update/).
 - Hamza, Siemon & Awan (2026), [ESEM 2026 developer behavior study](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67).
