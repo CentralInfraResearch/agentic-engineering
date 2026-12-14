@@ -1,6 +1,6 @@
 # Evidenciakapuval szabályozott agentikus mérnöki munka: három megfigyeléses eset
 
-**Munkakézirat v0.13 · 2026-12-14**  
+**Munkakézirat v0.14 · 2026-12-14**  
 **Állítás:** CIR-05-C001 — proposed  
 **Vizsgálati terv:** három mérnöki megfigyelés; nem kontrollált összehasonlítás  
 **Státusz:** draft; szakmai lektorálás még nem történt
