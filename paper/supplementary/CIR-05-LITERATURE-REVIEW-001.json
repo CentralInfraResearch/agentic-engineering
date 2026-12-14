@@ -220,5 +220,19 @@
   ],
   "claim_status": "proposed",
   "experiments_started": false,
-  "claim_promoted": false
+  "claim_promoted": false,
+  "citation_chasing": [
+    {
+      "seed": "Organizational Memory (1991)",
+      "direction": "forward conceptual lineage",
+      "followed": "Nevo & Wand (2005), organizational-memory information systems and transactive memory.",
+      "relation": "formalized information-system architecture for distributed organizational knowledge"
+    },
+    {
+      "seed": "Agent context / productivity",
+      "direction": "targeted later empirical literature",
+      "followed": "METR RCT, AGENTS.md controlled evaluation, and ESEM 2026 longitudinal analysis.",
+      "relation": "counterevidence and adjacent agent-use outcomes; not assumed to be a direct citation edge"
+    }
+  ]
 }
