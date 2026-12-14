@@ -1,6 +1,6 @@
 # Evidenciakapuval szabályozott agentikus mérnöki munka: három megfigyeléses eset
 
-**Munkakézirat v0.14 · 2026-12-14**  
+**Munkakézirat v0.15 · 2026-12-14**  
 **Állítás:** CIR-05-C001 — proposed  
 **Vizsgálati terv:** három mérnöki megfigyelés; nem kontrollált összehasonlítás  
 **Státusz:** draft; szakmai lektorálás még nem történt
@@ -152,7 +152,7 @@ A CIR-05-C001 státusza proposed. Megerősítő eredmény nincs. Egy jövőbeli 
 
 ## Reprodukálhatóság
 
-A csomag az összesített cenzust és az újraépítő scriptet tartalmazza, a forrás-YAML másolatát nem. Újraépítéshez a pontosan rögzített upstream commitból kell letölteni a `jobs/index.yaml` fájlt, a script mellé `jobs-index.yaml` néven elhelyezni, majd a dokumentált parancsot futtatni. A scriptet ennek a kéziratverziónak az elkészítésekor nem futtattuk.
+A csomag az összesített cenzust és az újraépítő scriptet tartalmazza, a forrás-YAML másolatát nem. Egy korábbi, helyi futtatást 2026-12-14-én 18:43 UTC-kor rögzítettünk: a scriptet a CIR-05 #11 PR-ág `e798a61f95a1bc911286776db493c4e712ba91fa` HEAD-jéről töltöttük le, majd a rögzített forrásbájtokon futtattuk a `python3 rebuild_census.py` parancsot. A helyi script SHA-256-a `a086d19385597cd253b6b4cca0581cbb63cd1ff1fc210116981dd07aca10e94f` volt; a forrás commitja, Git-blobja és nyers SHA-256-a alább szerepel. A futás sikeres Git-blob-ellenőrzést és olyan 84 rekordos kimenetet jelentett, amely JSON-ként beolvasva megegyezett a csomagban szereplő cenzussal; a nyers JSON-bájtok a kulcsok sorrendje miatt eltérnek. A generált kimenetet és a gépi futtatási rekordot a `paper/supplementary/CIR-05-reproducibility/` könyvtár őrzi. Ez korábbi helyi futtatás, nem CI-futás és nem független reprodukció; a Python/PyYAML-verzió és a további környezeti részletek UNKNOWN állapotúak. A jelenlegi, v0.15-ös kéziratmódosítás során a scriptet nem futtattuk újra. Factory-feladatot nem hajt végre, és történeti munkát sem játszik vissza.
 
 A feladatpopuláció leírása a `CentralInfraCore/cic-factory@4c0f4763c92ec74353e8eaa75cf6883f7b2b6946:jobs/index.yaml` forrásfájlhoz kötött (generálva: 2026-12-03 21:55:13 UTC; Git-blob: `f0dc73753355a6ddf64af0be862d43cc0c4ace10`; nyers SHA-256: `9765eb5e6a2747acaff13f08b13329f05d4f60bef1b9b968a1cd3890a940bd19`), valamint a kapcsolódó `6edef71` factory-core specifikációhoz. Az index 84 feladatbejegyzést tartalmaz: 44 parent nélküli és 40 child/follow-up rekordot. A snapshot időpontjában rögzített státuszok: 46 done, 4 error és 34 pending. A parent-hivatkozások az indexelt populáción belül feloldhatók.
 
