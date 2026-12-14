@@ -47,7 +47,7 @@ result = {
         "pending_without_start": count(lambda job: job.get("status") == "pending" and not job.get("started"))
     },
     "cost_usd": {
-        "sum_of_record_values": str(sum((Decimal(str(job["cost_usd"])) for job in jobs if "cost_usd" in job), Decimal(0))),
+        "sum_of_record_values": str(sum((Decimal(job["cost_usd"]) for job in jobs if "cost_usd" in job), Decimal(0))),
         "declared_rounded_total": parsed["totals"]["cost_usd"]
     },
     "limitations": [
