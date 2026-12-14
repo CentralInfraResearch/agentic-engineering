@@ -131,6 +131,16 @@ Three naturally occurring engineering cases provide repository-linked observatio
 
 CIR-05-C001 remains proposed. No confirmatory result is available. A future study would need prospectively defined eligible-task intake, retained unsuccessful and excluded cases, comparable effort and cost capture, and outcomes specified before results are known. Any A/B/C comparison would also need matched tasks, models, information access, budgets, and assignment rules.
 
+## Reproducibility
+
+The task-population description is pinned to the `cic-factory` index at `4c0f4763` (generated 2026-12-03 21:55 UTC) and the corresponding factory-core specification at `6edef71`. The index contains 84 job records: 44 without a parent and 40 child/follow-up records. Its recorded states are 46 done, four error, and 34 pending at the snapshot time. Parent links resolve within the indexed population.
+
+Cost and duration fields are incomplete: 11 records contain both cost and turn data, one additional record has turn data only, and 72 have neither. Completion timestamps exist for 50 records; both start and completion exist for 49. These timestamps are not active effort measures. Pending records are right-censored at the snapshot; error is a heterogeneous state, and done indicates the Factory output/review gate rather than independent quality. The three case studies have distinct sampling frames; CASE-002's five repositories share an implementation and are not five independent cases. Later five-stream observations are retrospective, not preregistered. Token-provider status and rotation remain UNKNOWN.
+
+## Supplementary Artifacts
+
+The package should include the pinned task index, schema/specification, parent-child reconstruction, case-to-event source map, and an export that preserves missing values and state definitions. Every claim must distinguish platform records from participant statements and human decisions. No cost imputation, causal efficiency estimate, or agent-independence inference is made. The snapshot alone supports a dated task-population description; “longitudinal” is reserved for an event sequence whose timestamps and source records have been reconstructed.
+
 ## References
 
 - [CASE-001 source record and repository history](https://github.com/CentralInfraResearch/agentic-engineering/tree/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations).
