@@ -133,6 +133,16 @@ Három természetes módon kialakult mérnöki eset repositoryhoz kapcsolt megfi
 
 A CIR-05-C001 státusza proposed. Megerősítő eredmény nincs. Egy jövőbeli vizsgálatnak előre definiált jogosultfeladat-beválasztásra, a sikertelen és kizárt esetek megőrzésére, összehasonlítható erőfeszítés- és költségadatokra, valamint az eredmények megismerése előtt rögzített kimenetekre lenne szüksége. A/B/C összevetéshez párosított feladatok, modellek, információhozzáférés, keretek és kiosztási szabályok is kellenének.
 
+## Reprodukálhatóság
+
+A feladatpopuláció leírása a `cic-factory` `4c0f4763` revíziójú indexéhez (generálva: 2026-12-03 21:55 UTC) és a kapcsolódó `6edef71` factory-core specifikációhoz kötött. Az index 84 feladatbejegyzést tartalmaz: 44 parent nélküli és 40 child/follow-up rekordot. A snapshot időpontjában rögzített státuszok: 46 done, 4 error és 34 pending. A parent-hivatkozások az indexelt populáción belül feloldhatók.
+
+A költség- és időtartammezők hiányosak: 11 rekordban költség- és turn-adat is van, egy további rekordban csak turn-adat, 72 rekordban egyik sincs. Befejezési időbélyeg 50 rekordnál, kezdési és befejezési idő együtt 49-nél található. Ezek az időbélyegek nem aktív ráfordítási mértékek. A pending rekordok a snapshotnál jobbról cenzoráltak; az error heterogén állapot, a done pedig a Factory output/review kapuját jelenti, nem független minőségbiztosítást. A három esettanulmány mintavételi kerete különböző; a CASE-002 öt repositoryja közös implementációt használ, ezért nem öt független eset. A későbbi ötszálas megfigyelések retrospektívek, nem preregisztráltak. A token provider állapota és a rotáció UNKNOWN.
+
+## Kiegészítő artifactok
+
+A csomagnak tartalmaznia kell a rögzített feladatindexet, sémát/specifikációt, a parent–child rekonstrukciót, az eset–esemény forrástérképet, valamint olyan exportot, amely megőrzi a hiányzó értékeket és státuszdefiníciókat. Minden állítás különítse el a platformrekordokat a résztvevői beszámolóktól és emberi döntésektől. Költségimputációt, oksági hatékonysági becslést vagy ügynökfüggetlenségi következtetést nem teszünk. A snapshot önmagában egy dátumhoz kötött feladatpopuláció leírását támasztja alá; a „longitudinal” kifejezést csak visszanyert időbélyegekkel és forrásrekordokkal alátámasztott eseménysorra használjuk.
+
 ## Hivatkozások
 
 - [CASE-001 forrásrekord és repository-előzmény](https://github.com/CentralInfraResearch/agentic-engineering/tree/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations).
