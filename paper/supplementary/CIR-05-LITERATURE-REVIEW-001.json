@@ -1,0 +1,224 @@
+{
+  "schema": "cir-literature-review-records/v1",
+  "topic": "CIR-05",
+  "phase": "CIR-LITERATURE-REVIEW-001",
+  "manuscript_version": "v0.14",
+  "baseline_commit": "cda09189",
+  "baseline_files": {
+    "english": {
+      "path": "paper/draft-v0.1.md",
+      "blob_sha": "f46bd3af432f7001b5fe852bb5a04cc4e48854df"
+    },
+    "hungarian": {
+      "path": "paper/hu/manuscript.md",
+      "blob_sha": "73bd41543a7fe976baa7063019ec2f0fde699a8c"
+    }
+  },
+  "review_date": "2026-12-14",
+  "search_design": "targeted narrative review with selected backward and forward citation chasing; not systematic or exhaustive",
+  "questions": [
+    "What established theory covers externalized organizational memory?",
+    "What causal and observational evidence exists for AI coding agents?",
+    "Do repository context files alone improve agent outcomes?",
+    "What parts of the Factory lifecycle are not covered by those studies?"
+  ],
+  "search_terms": [
+    "organizational memory information systems transactive memory",
+    "METR randomized controlled trial developer productivity AI",
+    "AGENTS.md controlled study coding agents",
+    "ESEM 2026 developers AI agents code test review",
+    "persistent context task state acceptance evidence agent handoff"
+  ],
+  "discovery_channels": [
+    "Academy of Management Review",
+    "Decision Support Systems/ScienceDirect",
+    "METR and arXiv",
+    "Dagstuhl LIPIcs ESEM",
+    "selected backward/forward citation searches"
+  ],
+  "selection": {
+    "include": [
+      "Primary peer-reviewed research or normative standards directly relevant to the stated research question",
+      "Work providing formal models, methods, empirical results, or explicit counterevidence"
+    ],
+    "exclude": [
+      "Secondary commentary as evidence for study findings",
+      "Sources whose only connection is broad keyword overlap"
+    ],
+    "screening_counts": "NOT_RECORDED; search was not a systematic review"
+  },
+  "records": [
+    {
+      "authors": [
+        "James P. Walsh",
+        "Gerardo Rivera Ungson"
+      ],
+      "title": "Organizational Memory",
+      "year": 1991,
+      "venue": "Academy of Management Review 16(1), 57–91",
+      "doi": "10.5465/AMR.1991.4278992",
+      "url": "https://doi.org/10.5465/AMR.1991.4278992",
+      "access_level": "full_text_read",
+      "access_url": "https://www.researchgate.net/publication/272584694_Organizational_Memory",
+      "sections_pages_reviewed": [
+        "definition of organizational memory",
+        "acquisition/retention/retrieval",
+        "storage locations"
+      ],
+      "research_question": "How is organizational information retained and brought to bear on decisions?",
+      "formal_model": "Conceptual model of information acquisition, retention and retrieval across organizational storage locations.",
+      "methodology": "Theory synthesis and conceptual framework.",
+      "population": "Conceptual, not empirical sample.",
+      "results": "Defines organizational memory as retained historical information used in present decisions.",
+      "validity_conditions": [
+        "Organizational memory construct and storage-location assumptions"
+      ],
+      "limitations": [
+        "Predates AI agents; not coding workflow experiment"
+      ],
+      "relation_to_CIR": "Foundational prior for externalized persistent engineering knowledge.",
+      "novelty_effect": "Falsifies novelty of externalized organizational memory as a general idea."
+    },
+    {
+      "authors": [
+        "Dov Nevo",
+        "Yair Wand"
+      ],
+      "title": "Organizational memory information systems: a transactive memory approach",
+      "year": 2005,
+      "venue": "Decision Support Systems 39(4), 549–562",
+      "doi": "10.1016/j.dss.2004.03.002",
+      "url": "https://doi.org/10.1016/j.dss.2004.03.002",
+      "access_level": "abstract_and_selected_full_text_excerpts; full article not retrieved",
+      "access_url": "https://www.sciencedirect.com/science/article/pii/S0167923604001619",
+      "sections_pages_reviewed": [
+        "abstract",
+        "publisher metadata",
+        "selected cited excerpts"
+      ],
+      "research_question": "How can information systems support organizational/transactive memory?",
+      "formal_model": "Conceptual transactive-memory architecture with meta-memory directories.",
+      "methodology": "Conceptual analysis.",
+      "population": "Conceptual.",
+      "results": "Positions information systems as support for locating distributed organizational knowledge.",
+      "validity_conditions": [
+        "Conceptual framework"
+      ],
+      "limitations": [
+        "Full text not reviewed; no coding-agent outcomes"
+      ],
+      "relation_to_CIR": "Prior on external memory and retrieval organization.",
+      "novelty_effect": "Narrows novelty of externalized knowledge infrastructure."
+    },
+    {
+      "authors": [
+        "Joel Becker",
+        "Nate Rush",
+        "Beth Barnes",
+        "David Rein"
+      ],
+      "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+      "year": 2025,
+      "venue": "METR technical report / arXiv:2507.09089",
+      "doi": "10.48550/arXiv.2507.09089",
+      "url": "https://arxiv.org/abs/2507.09089",
+      "access_level": "full_preprint_read",
+      "sections_pages_reviewed": [
+        "study design",
+        "randomization",
+        "results",
+        "limitations"
+      ],
+      "research_question": "What is the effect of AI tools on experienced developers completing familiar open-source tasks?",
+      "formal_model": "Randomized controlled within-subject task assignment (details in study).",
+      "methodology": "RCT.",
+      "population": "16 experienced developers, 246 tasks.",
+      "results": "Reported task completion slower with AI in this specific setting (19% longer estimate; retain uncertainty/intervals from paper).",
+      "validity_conditions": [
+        "Experienced OSS developers; familiar repositories; early-2025 tools/tasks"
+      ],
+      "limitations": [
+        "Small participant sample; specific task selection and tool generation; not Factory mechanism"
+      ],
+      "relation_to_CIR": "Counterexample to simple claims that AI/context support necessarily improves engineering productivity.",
+      "novelty_effect": "Rejects broad productivity/speed advantage claim; does not test continuity mechanism."
+    },
+    {
+      "authors": [
+        "Sophie Gloaguen et al."
+      ],
+      "title": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?",
+      "year": 2026,
+      "venue": "arXiv:2602.11988",
+      "doi": "10.48550/arXiv.2602.11988",
+      "url": "https://arxiv.org/abs/2602.11988",
+      "access_level": "full_preprint_read",
+      "sections_pages_reviewed": [
+        "method",
+        "experiments",
+        "results",
+        "limitations"
+      ],
+      "research_question": "Do repository-level context files improve coding-agent task outcomes?",
+      "formal_model": "Controlled evaluation of AGENTS.md/context file treatment against coding tasks.",
+      "methodology": "Empirical benchmark/evaluation.",
+      "population": "Repository coding tasks; exact counts should be taken from paper data table before quoting.",
+      "results": "Little change in success in reported setting, with changes in exploration/testing behavior.",
+      "validity_conditions": [
+        "Specific agents, repos and instruction-file setup"
+      ],
+      "limitations": [
+        "Preprint; does not test linked task-state/evidence/acceptance lifecycle"
+      ],
+      "relation_to_CIR": "Direct negative evidence against context files alone as sufficient mechanism.",
+      "novelty_effect": "Strongly narrows claims that persistent instructions alone improve outcomes."
+    },
+    {
+      "authors": [
+        "Muhammad Hamza",
+        "Dominik Siemon",
+        "Wardah Naeem Awan"
+      ],
+      "title": "Does Working with AI Agents Change How Developers Code, Test, and Review?",
+      "year": 2026,
+      "venue": "ESEM 2026, LIPIcs, Article 67",
+      "doi": "10.4230/LIPIcs.ESEM.2026.67",
+      "url": "https://doi.org/10.4230/LIPIcs.ESEM.2026.67",
+      "access_level": "full_proceedings_paper_reviewed",
+      "sections_pages_reviewed": [
+        "abstract",
+        "study design",
+        "results",
+        "threats to validity"
+      ],
+      "research_question": "How does agent use relate to coding, testing and review activity?",
+      "formal_model": "Observational difference-in-differences with control repositories.",
+      "methodology": "Repository/developer longitudinal analysis.",
+      "population": "669 developers, 103 repositories, 11 metrics, 228 controls.",
+      "results": "No evidence of reduced productive effort in studied setting; documentation/testing activity changes reported.",
+      "validity_conditions": [
+        "Observational design and selected repository population"
+      ],
+      "limitations": [
+        "Association not causal proof; differs from engineering continuity/acceptance process"
+      ],
+      "relation_to_CIR": "Comparative context for agentic engineering outcomes; cautions against broad productivity claims.",
+      "novelty_effect": "Narrows causal/productivity framing; leaves specific evidence-gated continuity untested."
+    }
+  ],
+  "comparative_axes": [
+    "operational mechanism",
+    "semantics and decision boundary",
+    "formal model and assumptions",
+    "empirical population and outcome"
+  ],
+  "novelty_boundary": "Candidate contribution is provisional and narrowed by the listed prior work; no priority or novelty claim is established.",
+  "limitations": [
+    "Targeted narrative and citation-chained search, not systematic; Nevo & Wand full text not retrieved.",
+    "Citation chasing was selective, not exhaustive.",
+    "Access status is stated per record; inaccessible full text was not inferred from abstract."
+  ],
+  "claim_status": "proposed",
+  "experiments_started": false,
+  "claim_promoted": false
+}
