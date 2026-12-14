@@ -1,0 +1,44 @@
+{
+  "source": {
+    "repository": "CentralInfraCore/cic-factory",
+    "commit": "4c0f4763c92ec74353e8eaa75cf6883f7b2b6946",
+    "path": "jobs/index.yaml",
+    "git_blob_sha": "f0dc73753355a6ddf64af0be862d43cc0c4ace10",
+    "raw_sha256": "9765eb5e6a2747acaff13f08b13329f05d4f60bef1b9b968a1cd3890a940bd19",
+    "generated_at": "2026-12-03T21:55:13Z"
+  },
+  "unit": "indexed job record; parent-linked records are not independent tasks",
+  "n": 84,
+  "status": {
+    "done": 46,
+    "pending": 34,
+    "error": 4
+  },
+  "levels": {
+    "domain": 8,
+    "orchestrator": 12,
+    "repo": 64
+  },
+  "parent_linked": 40,
+  "cost_turn_coverage": {
+    "both": 11,
+    "turns_only": 1,
+    "neither": 72
+  },
+  "timestamps": {
+    "completed": 50,
+    "start_and_completion": 49,
+    "pending_without_start": 34
+  },
+  "cost_usd": {
+    "sum_of_record_values": "134.3395561999999992",
+    "declared_rounded_total": "134.3396"
+  },
+  "limitations": [
+    "Not a census of all considered, rejected, deleted, or unrecorded work.",
+    "Pending is right-censored; error is heterogeneous.",
+    "Missing cost or review fields do not mean zero effort or no review.",
+    "No active-time denominator or control group; no causal productivity or agent-independence inference.",
+    "Forms-oracle cost/turn and POC-A2 149/150 test-count discrepancies remain unresolved."
+  ]
+}
