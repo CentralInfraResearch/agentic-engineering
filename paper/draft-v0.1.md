@@ -1,6 +1,6 @@
 # Evidence-Gated Agentic Engineering: Three Observational Cases
 
-**Working manuscript v0.11 · 2026-12-14**  
+**Working manuscript v0.12 · 2026-12-14**  
 **Claim:** CIR-05-C001 — proposed  
 **Study design:** Three engineering observations; not a controlled comparison  
 **Status:** Draft; not peer reviewed
