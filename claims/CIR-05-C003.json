@@ -1,0 +1,10 @@
+{
+  "evidence_refs": [
+    "CIR-05-E002"
+  ],
+  "falsification_criteria": "A byte-identical pinned index recount disagrees with any field-presence count.",
+  "id": "CIR-05-C003",
+  "review_refs": [],
+  "statement": "Within the same 84-record Factory index, 11 records contain cost and turn data, one has turns only, 72 have neither, 50 contain a completion time, and 49 contain both start and completion times.",
+  "status": "proposed"
+}

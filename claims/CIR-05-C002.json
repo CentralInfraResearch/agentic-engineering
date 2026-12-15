@@ -1,0 +1,10 @@
+{
+  "evidence_refs": [
+    "CIR-05-E002"
+  ],
+  "falsification_criteria": "A byte-identical pinned index recount disagrees with the total or any state/parent count.",
+  "id": "CIR-05-C002",
+  "review_refs": [],
+  "statement": "At Factory revision 4c0f4763c92ec74353e8eaa75cf6883f7b2b6946, the generated 2026-12-03 index contains 84 job records: 46 done, 4 error and 34 pending; 44 are parentless roots and 40 are child/follow-up records.",
+  "status": "proposed"
+}

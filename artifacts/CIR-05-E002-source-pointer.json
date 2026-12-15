@@ -1,0 +1,23 @@
+{
+  "evidence_family": "C5-factory-index",
+  "evidence_id": "CIR-05-E002",
+  "integrity_note": "The evidence record SHA-256 covers this pointer JSON. source_artifact_sha256, when known, covers the separately identified upstream source bytes.",
+  "measurement_unit": "One generated point-in-time index; job record / selected field presence",
+  "raw_bytes_in_this_repository": false,
+  "redistribution": "Pointer only; raw index is not copied into the topic PR",
+  "schema": "cir-evidence-pointer/1",
+  "source": {
+    "artifact_id": null,
+    "code_under_test_revision": null,
+    "commit": "4c0f4763c92ec74353e8eaa75cf6883f7b2b6946",
+    "path": "jobs/index.yaml",
+    "repository": "CentralInfraCore/cic-factory",
+    "run_id": null,
+    "url": "https://github.com/CentralInfraCore/cic-factory/blob/4c0f4763c92ec74353e8eaa75cf6883f7b2b6946/jobs/index.yaml"
+  },
+  "source_artifact_note": null,
+  "source_artifact_sha256": "9765eb5e6a2747acaff13f08b13329f05d4f60bef1b9b968a1cd3890a940bd19",
+  "source_git_blob_sha": null,
+  "source_license_status": "AGPL-3.0 repository at the pinned revision; source data is not relicensed here",
+  "topic": "CIR-05"
+}
