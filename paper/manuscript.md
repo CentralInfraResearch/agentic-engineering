@@ -178,7 +178,7 @@ The package should include the pinned task index, schema/specification, parent-c
 - [CASE-002 prospective observation at its reviewed commit](https://github.com/CentralInfraResearch/agentic-engineering/blob/2f5bb057688ddf72a8d705820980c03d086c0119/experiments/observations/CIR-05-CASE-002.md).
 - [CASE-003 merged documentation](https://github.com/CentralInfraResearch/agentic-engineering/blob/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations/CIR-05-CASE-003.md).
 - [CASE-004 implementation task](https://github.com/CentralInfraResearch/merkle-ci/issues/4) and [implementation merge](https://github.com/CentralInfraResearch/merkle-ci/commit/0ddf1cafafd0e899b24b22c18cfdeb5b380ffd35).
-- [CIR-01 P2.5 raw evidence package and NO-GO record](https://github.com/CentralInfraResearch/merkle-ci/tree/a53158cfd3077ac78ab751cedf2518c435dbe539/experiments/evidence/CIR-01-P2.5-FEASIBILITY-001).
+- [CIR-01 P2.5 raw evidence package and NO-GO record](https://github.com/CentralInfraResearch/merkle-ci/tree/f5c61e3d8e3379854e5d615ec83ed35ed48e6577/experiments/evidence/CIR-01-P2.5-FEASIBILITY-001).
 - [CIR-RESEARCH-OBS-001 source-indexed event record](https://github.com/CentralInfraResearch/agentic-engineering/blob/b01d661e5ca2517b8e30b838df33b32a38d407b1/experiments/evidence/CIR-RESEARCH-OBS-001.md).
 - [CIR-CRITICAL-REVIEW-001 conversation-sourced critique and disposition](../experiments/evidence/CIR-CRITICAL-REVIEW-001.md).
 - [METR randomized trial](https://arxiv.org/abs/2507.09089).

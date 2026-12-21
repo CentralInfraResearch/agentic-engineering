@@ -179,7 +179,7 @@ A csomagnak tartalmaznia kell a rögzített feladatindexet, sémát/specifikáci
 - [CASE-001 forrásrekord és repository-előzmény](https://github.com/CentralInfraResearch/agentic-engineering/tree/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations).
 - [CASE-002 prospektív megfigyelés a review-zott commitnál](https://github.com/CentralInfraResearch/agentic-engineering/blob/2f5bb057688ddf72a8d705820980c03d086c0119/experiments/observations/CIR-05-CASE-002.md).
 - [CASE-003 merge-elt dokumentáció](https://github.com/CentralInfraResearch/agentic-engineering/blob/bf90ea0304960939ebcaa1d5f7496988ec1520ba/experiments/observations/CIR-05-CASE-003.md).
-- [CASE-004 fejlesztési feladat](https://github.com/CentralInfraResearch/merkle-ci/issues/4) és [P2.5 nyers evidencia, valamint NO-GO rekord](https://github.com/CentralInfraResearch/merkle-ci/tree/a53158cfd3077ac78ab751cedf2518c435dbe539/experiments/evidence/CIR-01-P2.5-FEASIBILITY-001).
+- [CASE-004 fejlesztési feladat](https://github.com/CentralInfraResearch/merkle-ci/issues/4) és [P2.5 nyers evidencia, valamint NO-GO rekord](https://github.com/CentralInfraResearch/merkle-ci/tree/f5c61e3d8e3379854e5d615ec83ed35ed48e6577/experiments/evidence/CIR-01-P2.5-FEASIBILITY-001).
 - [CIR-RESEARCH-OBS-001 forrásindexelt eseményrekord](https://github.com/CentralInfraResearch/agentic-engineering/blob/b01d661e5ca2517b8e30b838df33b32a38d407b1/experiments/evidence/CIR-RESEARCH-OBS-001.md).
 - [METR randomizált vizsgálat](https://arxiv.org/abs/2507.09089).
 - [METR 2026. februári módszertani frissítés](https://metr.org/blog/2026-02-24-uplift-update/).
