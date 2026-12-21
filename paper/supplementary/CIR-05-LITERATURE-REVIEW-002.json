@@ -1,0 +1,419 @@
+{
+  "schema": "cir-literature-review-records/v2",
+  "topic": "CIR-05",
+  "phase": "CIR-LITERATURE-REVIEW-001 / publication-candidate verification",
+  "manuscript_version": "v0.17",
+  "baseline_commit": "ce1ba14941c21c6b8bffce3288c5339f16009d5c",
+  "baseline_files": {
+    "english": {
+      "path": "paper/manuscript.md",
+      "blob_sha": "b9d4f65e7a39dd17036b8901abf0b5fd17f708df"
+    },
+    "hungarian": {
+      "path": "paper/hu/manuscript.md",
+      "blob_sha": "e5837cacbdcf66772cae9deb6d06478c1dcd16d2"
+    }
+  },
+  "review_date": "2026-12-21",
+  "search_design": "targeted narrative review with selected backward and forward citation chasing; not systematic or exhaustive",
+  "questions": [
+    "What established theory covers externalized organizational memory?",
+    "What causal and observational evidence exists for AI coding agents?",
+    "Do repository context files alone improve agent outcomes?",
+    "What parts of the Factory lifecycle are not covered by those studies?"
+  ],
+  "search_terms": [
+    "organizational memory information systems transactive memory",
+    "METR randomized controlled trial developer productivity AI",
+    "AGENTS.md controlled study coding agents",
+    "ESEM 2026 developers AI agents code test review",
+    "persistent context task state acceptance evidence agent handoff"
+  ],
+  "discovery_channels": [
+    "Academy of Management Review",
+    "Decision Support Systems/ScienceDirect",
+    "METR and arXiv",
+    "Dagstuhl LIPIcs ESEM",
+    "selected backward/forward citation searches"
+  ],
+  "selection": {
+    "include": [
+      "Primary peer-reviewed research or normative standards directly relevant to the stated research question",
+      "Work providing formal models, methods, empirical results, or explicit counterevidence"
+    ],
+    "exclude": [
+      "Secondary commentary as evidence for study findings",
+      "Sources whose only connection is broad keyword overlap"
+    ],
+    "screening_counts": "NOT_RECORDED; search was not a systematic review"
+  },
+  "records": [
+    {
+      "authors": [
+        "James P. Walsh",
+        "Gerardo Rivera Ungson"
+      ],
+      "title": "Organizational Memory",
+      "year": 1991,
+      "venue": "Academy of Management Review 16(1), 57–91",
+      "doi": "10.5465/AMR.1991.4278992",
+      "url": "https://doi.org/10.5465/AMR.1991.4278992",
+      "access_level": "publisher_record_and_abstract_reviewed; full_text_not_retrieved_in_this_v0.17_pass",
+      "access_url": "https://journals.aom.org/doi/10.5465/AMR.1991.4278992",
+      "sections_pages_reviewed": [
+        "publisher metadata",
+        "abstract"
+      ],
+      "research_question": "How is organizational information retained and brought to bear on decisions?",
+      "formal_model": "Conceptual model of information acquisition, retention and retrieval across organizational storage locations.",
+      "methodology": "Theory synthesis and conceptual framework.",
+      "population": "Conceptual, not empirical sample.",
+      "results": "Defines organizational memory as retained historical information used in present decisions.",
+      "validity_conditions": [
+        "Organizational memory construct and storage-location assumptions"
+      ],
+      "limitations": [
+        "Predates AI agents; not coding workflow experiment"
+      ],
+      "relation_to_CIR": "Foundational prior for externalized persistent engineering knowledge.",
+      "novelty_effect": "Falsifies novelty of externalized organizational memory as a general idea.",
+      "version": "1991 journal article; no version numbering"
+    },
+    {
+      "authors": [
+        "Dorit Nevo",
+        "Yair Wand"
+      ],
+      "title": "Organizational memory information systems: a transactive memory approach",
+      "year": 2005,
+      "venue": "Decision Support Systems 39(4), 549–562",
+      "doi": "10.1016/j.dss.2004.03.002",
+      "url": "https://doi.org/10.1016/j.dss.2004.03.002",
+      "access_level": "abstract_and_selected_full_text_excerpts; full article not retrieved",
+      "access_url": "https://www.sciencedirect.com/science/article/pii/S0167923604000521",
+      "sections_pages_reviewed": [
+        "abstract",
+        "publisher metadata",
+        "selected cited excerpts"
+      ],
+      "research_question": "How can information systems support organizational/transactive memory?",
+      "formal_model": "Conceptual transactive-memory architecture with meta-memory directories.",
+      "methodology": "Conceptual analysis.",
+      "population": "Conceptual.",
+      "results": "Positions information systems as support for locating distributed organizational knowledge.",
+      "validity_conditions": [
+        "Conceptual framework"
+      ],
+      "limitations": [
+        "Full text not reviewed; no coding-agent outcomes"
+      ],
+      "relation_to_CIR": "Prior on external memory and retrieval organization.",
+      "novelty_effect": "Narrows novelty of externalized knowledge infrastructure.",
+      "version": "2005 journal article, Decision Support Systems 39(4), 549–562"
+    },
+    {
+      "authors": [
+        "Joel Becker",
+        "Nate Rush",
+        "Elizabeth Barnes",
+        "David Rein"
+      ],
+      "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+      "year": 2025,
+      "venue": "METR technical report / arXiv:2507.09089",
+      "doi": "10.48550/arXiv.2507.09089",
+      "url": "https://arxiv.org/abs/2507.09089v2",
+      "access_level": "full_preprint_read",
+      "sections_pages_reviewed": [
+        "study design",
+        "randomization",
+        "results",
+        "limitations"
+      ],
+      "research_question": "What is the effect of AI tools on experienced developers completing familiar open-source tasks?",
+      "formal_model": "Randomized controlled within-subject task assignment (details in study).",
+      "methodology": "RCT.",
+      "population": "16 experienced developers, 246 tasks.",
+      "results": "In the reported RCT setting, AI-allowed tasks took an estimated 19% longer. The 2026 METR methods update reports the 95% interval as +2% to +39%; this interval is attributed to the update, not represented as a new experiment or a change to the original task population. Setting-specific, not a CIR-05 outcome.",
+      "validity_conditions": [
+        "Experienced OSS developers; familiar repositories; early-2025 tools/tasks"
+      ],
+      "limitations": [
+        "Small participant sample; specific task selection and tool generation; not Factory mechanism"
+      ],
+      "relation_to_CIR": "Counterexample to simple claims that AI/context support necessarily improves engineering productivity.",
+      "novelty_effect": "Rejects broad productivity/speed advantage claim; does not test continuity mechanism.",
+      "version": "arXiv:2507.09089v2 (2025-07-25)",
+      "access_url": "https://arxiv.org/abs/2507.09089v2"
+    },
+    {
+      "authors": [
+        "Thibaud Gloaguen",
+        "Niels Mündler-Sasahara",
+        "Mark Niklas Müller",
+        "Veselin Raychev",
+        "Martin Vechev"
+      ],
+      "title": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?",
+      "year": 2026,
+      "venue": "arXiv:2602.11988",
+      "doi": "10.48550/arXiv.2602.11988",
+      "url": "https://arxiv.org/abs/2602.11988v3",
+      "access_level": "full_preprint_read",
+      "sections_pages_reviewed": [
+        "method",
+        "experiments",
+        "results",
+        "limitations"
+      ],
+      "research_question": "Do repository-level context files improve coding-agent task outcomes?",
+      "formal_model": "Controlled evaluation of AGENTS.md/context file treatment against coding tasks.",
+      "methodology": "Empirical benchmark/evaluation.",
+      "population": "Repository coding tasks; exact counts should be taken from paper data table before quoting.",
+      "results": "Repository context files did not generally improve task success rates and increased inference cost by over 20% on average in the studied settings; exploration and testing behavior also changed.",
+      "validity_conditions": [
+        "Specific agents, repos and instruction-file setup"
+      ],
+      "limitations": [
+        "Preprint; does not test linked task-state/evidence/acceptance lifecycle"
+      ],
+      "relation_to_CIR": "Direct negative evidence against context files alone as sufficient mechanism.",
+      "novelty_effect": "Strongly narrows claims that persistent instructions alone improve outcomes.",
+      "version": "arXiv:2602.11988v3 (2026-09-29)",
+      "access_url": "https://arxiv.org/abs/2602.11988v3"
+    },
+    {
+      "authors": [
+        "Muhammad Hamza",
+        "Dominik Siemon",
+        "Wardah Naeem Awan"
+      ],
+      "title": "Does Working with AI Agents Change How Developers Code, Test, and Review?",
+      "year": 2026,
+      "venue": "ESEM 2026, LIPIcs, Article 67",
+      "doi": "10.4230/LIPIcs.ESEM.2026.67",
+      "url": "https://doi.org/10.4230/LIPIcs.ESEM.2026.67",
+      "access_level": "full_proceedings_paper_reviewed",
+      "sections_pages_reviewed": [
+        "abstract",
+        "study design",
+        "results",
+        "threats to validity"
+      ],
+      "research_question": "How does agent use relate to coding, testing and review activity?",
+      "formal_model": "Within-subject longitudinal analysis plus difference-in-differences using control developers.",
+      "methodology": "Repository/developer longitudinal analysis.",
+      "population": "669 developers across 103 repositories, 11 metrics; difference-in-differences comparison uses 228 control developers from repositories without agent activity.",
+      "results": "No evidence of reduced productive coding effort in this setting; PR description length increased, testing measures improved modestly, and review changes were also present in control repositories.",
+      "validity_conditions": [
+        "Observational design and selected repository population"
+      ],
+      "limitations": [
+        "Association not causal proof; differs from engineering continuity/acceptance process"
+      ],
+      "relation_to_CIR": "Comparative context for agentic engineering outcomes; cautions against broad productivity claims.",
+      "novelty_effect": "Narrows causal/productivity framing; leaves specific evidence-gated continuity untested.",
+      "version": "ESEM 2026, LIPIcs vol. 394, Article 67, pp. 67:1–67:13; publisher full text",
+      "access_url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67"
+    },
+    {
+      "authors": [
+        "Jessica Díaz",
+        "Jorge Pérez",
+        "Sergio Gil-Borrás"
+      ],
+      "title": "Methodological Harness in Agentic Software Engineering: An Empirical Study on Mining Software Repositories",
+      "year": 2026,
+      "venue": "arXiv preprint 2609.32014",
+      "doi": "10.48550/arXiv.2609.32014",
+      "url": "https://arxiv.org/abs/2609.32014v1",
+      "access_level": "full_preprint_read",
+      "access_url": "https://arxiv.org/abs/2609.32014v1",
+      "sections_pages_reviewed": [
+        "§§2–6",
+        "methods",
+        "results",
+        "limitations"
+      ],
+      "research_question": "How prevalent and co-occurring are proposed methodological-harness mechanisms in repositories with agentic activity, and how do rule files align with the framework?",
+      "formal_model": "Eight mechanisms: context engineering, persistent shared knowledge, executable specifications, N-version parallelism, normative specifications, structured consultation, evidence-based acceptance, graduated autonomy.",
+      "methodology": "Stratified repository mining and qualitative coding of rule files.",
+      "population": "5,435 repositories analyzed from 116,211 AIDev repositories; 150 rule files coded.",
+      "results": "At least one mechanism in reweighted 21.7% of population vs 65.3% most-visible stratum; integrated multi-mechanism configurations are rare; no outcome efficacy measured.",
+      "validity_conditions": [
+        "AIDev sampling frame and artifact-detection/codebook definitions",
+        "Popularity weighting and survivor availability"
+      ],
+      "limitations": [
+        "arXiv preprint at reviewed version",
+        "No outcome or causal efficacy variables",
+        "Repository artifacts are proxies for mechanism adoption"
+      ],
+      "relation_to_CIR": "Very close conceptual competitor to Factory/evidence-gated agentic work.",
+      "novelty_effect": "Broad methodological-harness novelty is untenable; empirical efficacy and specific evidence-linked lifecycle remain distinct and untested.",
+      "version": "arXiv:2609.32014v1 (2026-09-25)"
+    },
+    {
+      "authors": [
+        "Baiqiao Zhang",
+        "Junze Li",
+        "Chunyang Luo",
+        "Yuying Tang",
+        "Wenshuo Zhang",
+        "Shiyuan Piao",
+        "Dingdong Liu",
+        "Shuai Ma",
+        "Xiaojuan Ma"
+      ],
+      "title": "MemoSync: Co-Managing Developer-Agent Metamemory Across Contexts",
+      "year": 2026,
+      "venue": "arXiv preprint 2611.24165",
+      "doi": "10.48550/arXiv.2611.24165",
+      "url": "https://arxiv.org/abs/2611.24165v1",
+      "access_level": "full_preprint_read",
+      "access_url": "https://arxiv.org/abs/2611.24165v1",
+      "sections_pages_reviewed": [
+        "§§3–8",
+        "study design",
+        "results",
+        "limitations",
+        "appendices C–D"
+      ],
+      "research_question": "How does co-management of agent memory affect memory alignment and task performance across contexts?",
+      "formal_model": "Memory co-management across evolution, selection, execution, and impact, with scoped memory items and developer monitoring/control.",
+      "methodology": "Formative study N=12; between-subject study N=132 against automatic and static-memory baselines; one-week deployment N=9.",
+      "population": "Participants performed two related full-stack projects over four sessions; nine developers in week-long deployment.",
+      "results": "In N=132 between-subjects evaluation, task performance was significantly higher than in automatic-memory and static-file baselines; one-week deployment included nine developers. The system-level comparison does not isolate mechanisms.",
+      "validity_conditions": [
+        "Two structurally and technologically similar benchmark projects",
+        "Study model/tools and rubric",
+        "Between-subject comparison of complete systems"
+      ],
+      "limitations": [
+        "arXiv preprint at reviewed version",
+        "Cannot isolate each system feature's contribution",
+        "Dissimilar-project suppression/negative transfer untested",
+        "Short deployment"
+      ],
+      "relation_to_CIR": "Empirical competitor for cross-session/project persistent agent memory and developer oversight.",
+      "novelty_effect": "Falsifies broad claims that persistent co-managed memory has no demonstrated task effect; does not evaluate evidence-gated engineering acceptance lifecycle.",
+      "version": "arXiv:2611.24165v1 (2026-11-18)"
+    },
+    {
+      "authors": [
+        "Xunzhu Tang",
+        "Kisub Kim",
+        "Yewei Song",
+        "Cedric Lothritz",
+        "Bei Li",
+        "Saad Ezzini",
+        "Haoye Tian",
+        "Jacques Klein",
+        "Tegawendé F. Bissyandé"
+      ],
+      "title": "CodeAgent: Autonomous Communicative Agents for Code Review",
+      "year": 2024,
+      "venue": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, pp. 11279–11313",
+      "doi": "10.18653/v1/2024.emnlp-main.632",
+      "url": "https://aclanthology.org/2024.emnlp-main.632/",
+      "access_level": "publisher_record_and_full_paper_available; abstract_and_bibliographic_metadata_checked_in_this_pass",
+      "access_url": "https://aclanthology.org/2024.emnlp-main.632/",
+      "version": "EMNLP 2024 proceedings paper",
+      "sections_pages_reviewed": [
+        "publisher metadata",
+        "abstract"
+      ],
+      "research_question": "Can a multi-agent LLM system automate selected code-review tasks?",
+      "formal_model": "Supervisor plus collaborating reviewer agents and QA checker.",
+      "methodology": "Evaluation of automated code-review tasks including change/commit-message inconsistency, vulnerability introduction, style adherence, and revision suggestions.",
+      "population": "Benchmark/task population as reported in the full paper; not used here for a quantitative comparison.",
+      "results": "Introduces CodeAgent and reports performance on specified review tasks; it does not study the owner-gated, cross-executor evidence lifecycle described by CIR-05.",
+      "validity_conditions": [
+        "Paper-defined task set and review dimensions."
+      ],
+      "limitations": [
+        "Automated code review system; not a controlled comparison with the CIR workflow."
+      ],
+      "relation_to_CIR": "Adjacent prior work for multi-agent review; narrows generic multi-agent-review novelty.",
+      "novelty_effect": "No broad novelty claim for multi-agent code review; this study does not test the specific linked process lifecycle."
+    }
+  ],
+  "comparative_axes": [
+    "operational mechanism",
+    "semantics and decision boundary",
+    "formal model and assumptions",
+    "empirical population and outcome"
+  ],
+  "novelty_boundary": "Candidate contribution is provisional and narrowed by the listed prior work; no priority or novelty claim is established.",
+  "limitations": [
+    "Targeted narrative and citation-chained search, not systematic; Nevo & Wand full text not retrieved.",
+    "Citation chasing was selective, not exhaustive.",
+    "Access status is stated per record; inaccessible full text was not inferred from abstract.",
+    "This targeted gap-closure pass is selective, not systematic or exhaustive; forward citation chasing and full-text access remain incomplete where recorded."
+  ],
+  "claim_status": "proposed",
+  "experiments_started": false,
+  "claim_promoted": false,
+  "citation_chasing": [
+    {
+      "seed": "Organizational Memory (1991)",
+      "direction": "forward conceptual lineage",
+      "followed": "Nevo & Wand (2005), organizational-memory information systems and transactive memory.",
+      "relation": "formalized information-system architecture for distributed organizational knowledge"
+    },
+    {
+      "seed": "Agent context / productivity",
+      "direction": "targeted later empirical literature",
+      "followed": "METR RCT, AGENTS.md controlled evaluation, and ESEM 2026 longitudinal analysis.",
+      "relation": "counterevidence and adjacent agent-use outcomes; not assumed to be a direct citation edge"
+    }
+  ],
+  "deduplication_policy": "Deduplicate versions/records that refer to the same underlying study by DOI and work identity; an expanded journal version and conference version are one evidence family, not independent evidence. Distinct studies are not pooled solely because they share authors or topic.",
+  "gap_closure": {
+    "scope": "Targeted literature gap closure only; this does not repeat the prior search and is not systematic or exhaustive.",
+    "high_impact_findings": [
+      "Methodological-harness work already includes persistent knowledge, normative specs and evidence-based acceptance; broad harness novelty is not defensible.",
+      "MemoSync reports controlled task-performance gains for co-managed agent memory; this defeats broad claims that persistent memory lacks empirical effects.",
+      "Remaining CIR-05 scope is descriptive linkage of task state, criteria, review, CI evidence and owner acceptance across executor changes in the reconstructed cases."
+    ],
+    "manuscript_impact": "Narrow conceptual novelty to a descriptive, evidence-linked engineering lifecycle; explicitly distinguish it from prior harness frameworks and memory co-management experiments.",
+    "closure_criteria": [
+      "Complete direct construct/definition comparison against closest prior models",
+      "Record access level for every cited source and do not infer unavailable full text",
+      "Independent critical review of source interpretation",
+      "Keep new empirical work and original claims separate"
+    ],
+    "external_collaboration": "Independent researcher needed for prospective controlled comparison; not needed to describe this retrospective case set.",
+    "status": "targeted_gap_findings_integrated; literature closure not claimed"
+  },
+  "supersedes_record": "paper/supplementary/CIR-05-LITERATURE-REVIEW-001.json (historical; preserved unchanged)",
+  "verification_basis": "Bibliographic metadata and cited-result checks against the original publisher or arXiv version records; targeted narrative review, not systematic.",
+  "bibliographic_checks": {
+    "publisher_or_preprint_sources_used": true,
+    "author_and_version_metadata_checked": true,
+    "citation_chasing_scope": "Targeted; no systematic/exhaustive claim.",
+    "known_corrections": [
+      "Nevo & Wand ScienceDirect article identifier corrected to S0167923604000521.",
+      "AGENTS.md author list and reviewed version corrected to arXiv v3.",
+      "METR author given name corrected to Elizabeth Barnes; reviewed version pinned to v2.",
+      "ESEM control unit corrected from repositories to developers.",
+      "Nevo & Wand author given name corrected from Dov to Dorit against the DBLP record.",
+      "CodeAgent full bibliographic record added."
+    ],
+    "full_text_access_limit": "Full-text access is stated per record. Publisher metadata/abstract access is not represented as a full-text read."
+  },
+  "candidate_files": {
+    "english": {
+      "path": "paper/manuscript.md",
+      "git_blob_sha": "c75fda07e0ac5d27fd9f2f4ec09d24d7a8913285",
+      "raw_sha256": "7a53f7bfb29f3dc9d37ff710a39f1dcdd531373cffbccafc35d9b98a12aedafa",
+      "status": "candidate working-tree bytes; recomputed after bibliography correction"
+    },
+    "hungarian": {
+      "path": "paper/hu/manuscript.md",
+      "git_blob_sha": "4d26d9d9fd6afe84eb09f57e6ced5acbaf5a7f27",
+      "raw_sha256": "c42a4a9ffae76c924aa5cd0df64d758f4a6e378ccbb16a50ee5e7916adef7b97",
+      "status": "candidate working-tree bytes; recomputed after bibliography correction"
+    }
+  }
+}
