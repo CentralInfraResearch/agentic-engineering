@@ -1,0 +1,18 @@
+# CIR-05 v0.17 — finding, correction, evidence matrix
+
+Baseline: `ce1ba14941c21c6b8bffce3288c5339f16009d5c` (v0.16). Candidate: v0.17; all corrections remain subject to owner review.
+
+| Finding | v0.17 correction | Evidence / verification | Remaining human decision |
+|---|---|---|---|
+| F1 — HU conclusion counted only three cases | EN and HU now state four bounded observations: CASE-001–003 are naturally arising cases; CASE-004 is a separately characterized synthetic implementation-feasibility observation. | Pinned case records: CASE-001 `bf90ea0304960939ebcaa1d5f7496988ec1520ba`; CASE-002 `2f5bb057688ddf72a8d705820980c03d086c0119`; CASE-003 `bf90ea0304960939ebcaa1d5f7496988ec1520ba`; CASE-004 `ce1ba14941c21c6b8bffce3288c5339f16009d5c`; P2.5 source package `f5c61e3d8e3379854e5d615ec83ed35ed48e6577`. | Author confirms the three-natural-plus-one-synthetic characterization. |
+| F2 — ESEM control unit misstated | Both languages identify 228 control developers from repositories without agent activity. | Official publisher full text, DOI `10.4230/LIPIcs.ESEM.2026.67`, abstract and bibliographic record; 13-page PDF is available. | None for this factual correction; final author review remains required. |
+| F3 — Bibliographic metadata and results | Added corrected `CIR-05-LITERATURE-REVIEW-002.json`; fixed Nevo & Wand publisher URL, METR author name/version, AGENTS.md full author list/version, ESEM control unit, and added complete CodeAgent citation. | Original publisher/preprint records: AOM, ScienceDirect, arXiv, DROPS, ACL Anthology. See JSON `bibliographic_checks` and per-record access status. | Confirm venue style if a target venue is selected. |
+| F4 — Supplementary section described planned rather than actual files | Both manuscripts now list the files present, state that upstream YAML is not redistributed, and disclose UNKNOWN runtime versions and lack of independent reproduction. | Pinned repository tree at candidate base; `paper/supplementary/CIR-05-reproducibility/README.md` and execution record. | Confirm whether the public package should omit the identified source-derived census files pending rights review. |
+| F5 — AI disclosure did not cover CASE-004/v0.17 | Added corresponding statements to both manuscripts and `AI_DISCLOSURE.md`; states Codex and ChatGPT roles, no AI authorship, and human approval pending. | CASE-004 record plus the v0.17 editing/review activity and recorded task instructions. | Human author validates the factual description and any venue-specific AI declaration. |
+| F6 — Author absent from manuscript | Both versions identify the CFF-listed sole author as proposed, explicitly pending owner confirmation. | `CITATION.cff` at baseline `ce1ba14941c21c6b8bffce3288c5339f16009d5c`. | Confirm author name, order, affiliation/ORCID and contribution statement. |
+| F7 — Distribution rights unclear | Added file-level inventory below; source-derived/uncertain files are explicitly excluded from the proposed distributable package. | `LICENSE.md`, `LICENSING.md`, `THIRD_PARTY_NOTICES.md`, source repo LICENSE at pinned commit. | Owner/legal decision for each `LICENSE-REVIEW-REQUIRED` item. |
+| F8 — EN/HU reference completeness differed | Added the missing CASE-004 implementation reference and conversation-sourced review pointer to HU; made case links revision-specific and aligned the substantive citations. | Diff review and paired-section comparison at candidate commit. | Final bilingual author review. |
+
+## Candidate scope
+
+This remains a descriptive case study. No confirmatory result, causal effect, productivity advantage, independent replication, or generalizability claim was added. CIR-05-C001 remains `proposed`.
