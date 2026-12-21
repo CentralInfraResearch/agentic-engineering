@@ -122,7 +122,7 @@
       "year": 2025,
       "venue": "METR technical report / arXiv:2507.09089",
       "doi": "10.48550/arXiv.2507.09089",
-      "url": "https://arxiv.org/abs/2507.09089",
+      "url": "https://arxiv.org/abs/2507.09089v2",
       "access_level": "full_preprint_read",
       "sections_pages_reviewed": [
         "study design",
@@ -158,7 +158,7 @@
       "year": 2026,
       "venue": "arXiv:2602.11988",
       "doi": "10.48550/arXiv.2602.11988",
-      "url": "https://arxiv.org/abs/2602.11988",
+      "url": "https://arxiv.org/abs/2602.11988v3",
       "access_level": "full_preprint_read",
       "sections_pages_reviewed": [
         "method",
@@ -226,7 +226,7 @@
       "year": 2026,
       "venue": "arXiv preprint 2609.32014",
       "doi": "10.48550/arXiv.2609.32014",
-      "url": "https://arxiv.org/abs/2609.32014",
+      "url": "https://arxiv.org/abs/2609.32014v1",
       "access_level": "full_preprint_read",
       "access_url": "https://arxiv.org/abs/2609.32014v1",
       "sections_pages_reviewed": [
@@ -269,7 +269,7 @@
       "year": 2026,
       "venue": "arXiv preprint 2611.24165",
       "doi": "10.48550/arXiv.2611.24165",
-      "url": "https://arxiv.org/abs/2611.24165",
+      "url": "https://arxiv.org/abs/2611.24165v1",
       "access_level": "full_preprint_read",
       "access_url": "https://arxiv.org/abs/2611.24165v1",
       "sections_pages_reviewed": [
@@ -404,15 +404,15 @@
   "candidate_files": {
     "english": {
       "path": "paper/manuscript.md",
-      "git_blob_sha": "a9e0bf946dc3cd1101e01ac5098e2322af930915",
-      "raw_sha256": "db737a5d47a66043dafca75d7172cbad8acc9ff5983efb7002ba52673d0f2127",
-      "status": "candidate working-tree bytes; recomputed after v0.17 edits"
+      "git_blob_sha": "c75fda07e0ac5d27fd9f2f4ec09d24d7a8913285",
+      "raw_sha256": "7a53f7bfb29f3dc9d37ff710a39f1dcdd531373cffbccafc35d9b98a12aedafa",
+      "status": "candidate working-tree bytes; recomputed after bibliography and portability corrections"
     },
     "hungarian": {
       "path": "paper/hu/manuscript.md",
-      "git_blob_sha": "c0315f32ea8188634826ccc1305ea67f292e108f",
-      "raw_sha256": "6513de786559634cbdf00e3fe04f1e2c16a8fb9a63dc74cf946e9f245767107b",
-      "status": "candidate working-tree bytes; recomputed after v0.17 edits"
+      "git_blob_sha": "5dfda84ad25e496d72985e285e15e2e119aa6bc2",
+      "raw_sha256": "2b02b68a1e5de12fe2dad6e88023dbc74ab846fb5685835ef526b146142b8e0d",
+      "status": "candidate working-tree bytes; recomputed after bibliography and portability corrections"
     }
   }
 }
