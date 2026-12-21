@@ -195,6 +195,7 @@ A v0.17 repositorycsomag tartalmazza a `paper/supplementary/CIR-05-LITERATURE-RE
 - Walsh, J. P., & Ungson, G. R. (1991). Organizational Memory. *Academy of Management Review*, 16(1), 57–91. https://doi.org/10.5465/AMR.1991.4278992.
 - Nevo, D., & Wand, Y. (2005). Organizational memory information systems: a transactive memory approach. *Decision Support Systems*, 39(4), 549–562. https://doi.org/10.1016/j.dss.2004.03.002.
 - Hamza, M., Siemon, D., & Awan, W. N. (2026). Does Working with AI Agents Change How Developers Code, Test, and Review? *ESEM 2026*, LIPIcs 394, Article 67, 67:1–67:13. [Kiadói teljes szöveg és DOI](https://doi.org/10.4230/LIPIcs.ESEM.2026.67).
+- Becker, J., Rush, N., Barnes, E., & Rein, D. (2025). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv:2507.09089v2. https://arxiv.org/abs/2507.09089v2.
 - Gloaguen, T., Mündler-Sasahara, N., Müller, M. N., Raychev, V., & Vechev, M. (2026). Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents? arXiv:2602.11988v3. https://arxiv.org/abs/2602.11988v3.
 - Díaz, J., Pérez, J., & Gil-Borrás, S. (2026). Methodological Harness in Agentic Software Engineering: An Empirical Study on Mining Software Repositories. arXiv:2609.32014v1. https://arxiv.org/abs/2609.32014v1.
 - Zhang, B., Li, J., Luo, C., Tang, Y., Zhang, W., Piao, S., Liu, D., Ma, S., & Ma, X. (2026). MemoSync: Co-Managing Developer-Agent Metamemory Across Contexts. arXiv:2611.24165v1. https://arxiv.org/abs/2611.24165v1.

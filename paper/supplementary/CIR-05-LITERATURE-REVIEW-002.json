@@ -81,7 +81,7 @@
     },
     {
       "authors": [
-        "Dov Nevo",
+        "Dorit Nevo",
         "Yair Wand"
       ],
       "title": "Organizational memory information systems: a transactive memory approach",
@@ -397,6 +397,7 @@
       "AGENTS.md author list and reviewed version corrected to arXiv v3.",
       "METR author given name corrected to Elizabeth Barnes; reviewed version pinned to v2.",
       "ESEM control unit corrected from repositories to developers.",
+      "Nevo & Wand author given name corrected from Dov to Dorit against the DBLP record.",
       "CodeAgent full bibliographic record added."
     ],
     "full_text_access_limit": "Full-text access is stated per record. Publisher metadata/abstract access is not represented as a full-text read."
@@ -406,13 +407,13 @@
       "path": "paper/manuscript.md",
       "git_blob_sha": "c75fda07e0ac5d27fd9f2f4ec09d24d7a8913285",
       "raw_sha256": "7a53f7bfb29f3dc9d37ff710a39f1dcdd531373cffbccafc35d9b98a12aedafa",
-      "status": "candidate working-tree bytes; recomputed after bibliography and portability corrections"
+      "status": "candidate working-tree bytes; recomputed after bibliography correction"
     },
     "hungarian": {
       "path": "paper/hu/manuscript.md",
-      "git_blob_sha": "5dfda84ad25e496d72985e285e15e2e119aa6bc2",
-      "raw_sha256": "2b02b68a1e5de12fe2dad6e88023dbc74ab846fb5685835ef526b146142b8e0d",
-      "status": "candidate working-tree bytes; recomputed after bibliography and portability corrections"
+      "git_blob_sha": "4d26d9d9fd6afe84eb09f57e6ced5acbaf5a7f27",
+      "raw_sha256": "c42a4a9ffae76c924aa5cd0df64d758f4a6e378ccbb16a50ee5e7916adef7b97",
+      "status": "candidate working-tree bytes; recomputed after bibliography correction"
     }
   }
 }
